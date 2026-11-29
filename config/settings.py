@@ -29,6 +29,8 @@ SECRET_KEY_FILE = BASE_DIR / "secret_key.txt"
 
 SECRET_KEY = os.environ.get("SECRET_KEY")
 
+DEBUG = True
+
 if not SECRET_KEY:
     SECRET_KEY = SECRET_KEY_FILE.read_text().strip()
 
@@ -36,6 +38,8 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
     '192.168.100.40',
+    '192.168.0.147',
+    '127.0.0.1:8000',
     'taifalosaimi.pythonanywhere.com',
 ]
 # Application definition
@@ -48,8 +52,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'core',
-    'projects',
-    'rest_framework',
 ]
 
 MIDDLEWARE = [

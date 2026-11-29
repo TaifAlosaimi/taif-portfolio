@@ -1,13 +1,31 @@
 {% extends "core/base.html" %}
 {% load static %}
+
 {% block content %}
+<!-- "My Signature" intro — shown only when base.html adds html.has-intro -->
+<div class="intro" id="intro">
+  <div class="intro-veil">
+    <div class="intro-star" aria-hidden="true">
+      <span class="intro-halo"></span>
+      <span class="intro-rays"><i></i><i></i><i></i><i></i></span>
+      <span class="intro-core"></span>
+    </div>
+    <div class="intro-signature" aria-hidden="true">
+      <p class="intro-name" dir="ltr"><span style="--i:0">T</span><span style="--i:1">A</span><span style="--i:2">I</span><span style="--i:3">F</span><span class="intro-space" style="--i:4"></span><span style="--i:5">A</span><span style="--i:6">L</span><span style="--i:7">O</span><span style="--i:8">S</span><span style="--i:9">A</span><span style="--i:10">I</span><span style="--i:11">M</span><span style="--i:12">I</span></p>
+      <svg class="intro-flourish" viewBox="0 0 400 24" preserveAspectRatio="none" focusable="false"><path pathLength="1" d="M4 15 C 70 4, 130 22, 200 13 S 330 5, 396 11"/></svg>
+    </div>
+  </div>
+  <span class="intro-ring" aria-hidden="true"></span>
+</div>
+
 <header class="site-header" aria-label="Main navigation">
   <a class="brand-mark" href="#hero" aria-label="Taif Alosaimi home">
     <img src="{% static 'images/brand/ta-monogram-circle.png' %}" alt="">
   </a>
   <nav class="desktop-nav">
     <a href="#about" data-en="About" data-ar="نبذة">About</a>
-    <a href="#tracks" data-en="Tracks" data-ar="المسارات">Tracks</a>
+    <a href="#experience" data-en="Experience" data-ar="الخبرة">Experience</a>
+    <a href="#numbers" data-en="Numbers" data-ar="الأرقام">Numbers</a>
     <a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a>
     <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
   </nav>
@@ -22,34 +40,36 @@
     </video>
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <p class="hero-kicker" data-en="Welcome to" data-ar="حياك الله !">Welcome to</p>
-      <h1 class="hero-name"><span class="hero-name-script">Taif Alosaimi</span></h1>
-      <p class="hero-subtitle"data-en="PORTFOLIO" data-ar="في ملف أعمالي">PORTFOLIO</p>
+      <p class="hero-kicker" data-en="Welcome to" data-ar="ملف أعمال">Welcome to</p>
+      <h1 class="hero-name"><span class="hero-name-script" data-en="Taif Alosaimi" data-ar="طـيــــف العصـيـــمي">Taif Alosaimi</span></h1>
+      <p class="hero-subtitle"data-en="PORTFOLIO" data-ar=" حياكم الله ! ">PORTFOLIO</p>
     </div>
     <a class="scroll-cue" href="#about" aria-label="Scroll to About">
       <span data-en="SCROLL" data-ar="اكتشف">SCROLL</span><i></i>
     </a>
-    <span class="hero-index">01 / 05</span>
+    <span class="hero-index">01 / 06</span>
   </section>
 
   <section class="about-section section-shell" id="about">
     <div class="about-copy panel-plum reveal">
       <div class="section-index"><span>02</span><i></i><span data-en="ABOUT ME" data-ar="نبذة عني">ABOUT ME</span></div>
-      <p class="eyebrow" data-en="PHYSICS-MINDED · SOFTWARE BUILDER" data-ar="عقلية فيزيائية · صانعة حلول برمجية">PHYSICS-MINDED · SOFTWARE BUILDER</p>
-      <h2 class="section-heading"><span data-en="ABOUT" data-ar="عن">ABOUT</span> <em data-en="me" data-ar="طيف">me</em></h2>
+      <h2 class="section-heading"><span data-en="ABOUT" data-ar="نبـذة
+">ABOUT</span> <em data-en="me" data-ar="عنّــي">me</em></h2>
       <div class="about-body">
-        <p data-en="From participating in hackathons and working on diverse projects to becoming a Software Engineer and Developer, I found in programming a space where logic meets creativity — a space where I turn ideas into real applications and meaningful experiences."
-           data-ar="من طالبة شاركت في هاكاثونات ومشاريع متعددة، إلى مهندسة ومطوّرة برمجيات وجدت في البرمجة مساحة تجمع بين المنطق والإبداع؛ مساحة أحوّل فيها الأفكار إلى تطبيقات وتجارب حقيقية.">
-          From participating in hackathons and working on diverse projects to becoming a Software Engineer and Developer, I found in programming a space where logic meets creativity — a space where I turn ideas into real applications and meaningful experiences.
-        </p>
-        <p data-en="My passion for physics began in childhood. My academic background shaped the way I think, strengthening my analytical mindset, problem-solving abilities, and perspective on complex challenges."
-           data-ar="بدأ شغفي بالفيزياء منذ الطفولة، وشكّلت خلفيتي الأكاديمية طريقة تفكيري، وعززت قدرتي على التحليل وحل المشكلات والنظر إلى التحديات من زوايا مختلفة.">
-          My passion for physics began in childhood. My academic background shaped the way I think, strengthening my analytical mindset, problem-solving abilities, and perspective on complex challenges.
-        </p>
-        <p data-en="Today, I find my passion in Software Engineering — driven by the desire to keep learning, explore new challenges, and grow with every solution I build."
-           data-ar="واليوم، لقيت شغفي في هندسة البرمجيات؛ مدفوعة برغبة مستمرة في التعلم، وخوض تجارب جديدة، وتطوير مهاراتي مع كل حل أبنيه.">
-          Today, I find my passion in Software Engineering — driven by the desire to keep learning, explore new challenges, and grow with every solution I build.
-        </p>
+       <p data-en="My journey began in childhood, driven by a constant curiosity to understand how things work. This curiosity led me to study Physics, shaping an analytical mindset capable of breaking down complex problems."
+   data-ar="بدأت رحلتي من الصغر بفضول دائم عشان أفهم كيف تعمل الأشياء؟ قادني هذا الفضول لدراسة الفيزياء بشغف، شغف بنى لي عقلية تحليلية قادرة على تفكيك المشكلات المعقدة.">
+  My journey began in childhood, driven by a constant curiosity to understand how things work. This curiosity led me to study Physics, shaping an analytical mindset capable of breaking down complex problems.
+</p>
+
+<p data-en="Through my intensive involvement in hackathons, technical challenges, diverse projects, and AI-powered solutions, I discovered a skill worth investing in: innovation and developing technology-driven solutions. I joined an intensive Web Application Development Bootcamp at Tuwaiq Academy, where focused learning and hands-on training strengthened my engineering capabilities, allowing me to develop and architect web applications."
+   data-ar="مع انخراطي المكثف في الهاكاثونات والتحديات التقنية أثناء دراستي الجامعية، أدركت أن لدي موهبة جديرة بالاستثمار. التحقت بمعسكر مكثف لتطوير تطبيقات الويب في أكاديمية طويق، حيث صقل التعليم والتدريب هذه الموهبة بتعزيز قدراتي البرمجية و الهندسية بالعمل على تطوير تطبيقات الويب وهندستها.">
+  Through my intensive involvement in hackathons, technical challenges, diverse projects, and AI-powered solutions, I discovered a skill worth investing in: innovation and developing technology-driven solutions. I joined an intensive Web Application Development Bootcamp at Tuwaiq Academy, where focused learning and hands-on training strengthened my engineering capabilities, allowing me to develop and architect web applications.
+</p>
+
+<p class="about-statement reveal" data-en="Today, I am Taif — combining an analytical mindset with refined software engineering skills, eager to pursue opportunities that challenge my abilities and are worthy of my passion."
+   data-ar="و اليــوم.. طيف بعقل تحليلي وبمهارة برمجية هندسية مُتقنة،&#10;تتطلع إلى فرص تعزز قدراتها وتستحق شغفها!">
+  Today, I am Taif — combining an analytical mindset with refined software engineering skills, eager to pursue opportunities that challenge my abilities and are worthy of my passion.
+</p>
       </div>
       <div class="about-actions">
         <a class="pill-button pill-light" href="{% static 'files/taif-alosaimi-cv.pdf' %}" target="_blank" rel="noopener">
@@ -57,49 +77,273 @@
         </a>
         <a class="pill-button pill-outline" href="#contact"><span class="button-dot"></span><span data-en="GET IN TOUCH" data-ar="تواصلوا معي">GET IN TOUCH</span></a>
       </div>
-      <div class="motto"><span>BUILD&nbsp; / &nbsp;LEARN&nbsp; / &nbsp;EXPLORE&nbsp; / &nbsp;CREATE</span></div>
     </div>
     <div class="about-art reveal">
       <img src="{% static 'images/brand/ta-monogram.png' %}" alt="TA monogram embossed on textured paper">
     </div>
   </section>
 
-  <section class="tracks-section section-shell" id="tracks">
-    <div class="section-topline"><span>03</span><i></i><span data-en="AREAS I WORK IN" data-ar="مجالات عملت عليها">AREAS I WORK IN</span></div>
-    <div class="tracks-intro reveal">
-      <div>
-        <p class="eyebrow" data-en="CURIOSITY IN MOTION" data-ar="فضول يتحوّل إلى عمل">CURIOSITY IN MOTION</p>
-        <h2 class="tracks-title"><span class="tracks-number">04</span><span data-en="TRACKS" data-ar="مسارات">TRACKS</span></h2>
+  <section class="experience-section section-shell" id="experience" aria-labelledby="experience-title">
+    <div class="section-topline"><span>03</span><i></i><span data-en="EXPERIENCE" data-ar="الخبرة">EXPERIENCE</span></div>
+    <div class="experience-heading reveal">
+      <h2 class="experience-title" id="experience-title" data-en="Experience" data-ar="الخــبرة">Experience</h2>
+    </div>
+
+    <article class="experience-card reveal">
+      <div class="experience-logos">
+        <figure class="experience-logo is-misk">
+          <img src="{% static 'images/experience/misk-logo.png' %}" width="381" height="177" alt="Misk — Mohammed Bin Salman Foundation">
+        </figure>
+        <span class="experience-logos-divider" aria-hidden="true"></span>
+        <figure class="experience-logo is-tuwaiq">
+          <img src="{% static 'images/experience/tuwaiq-logo.png' %}" width="537" height="113" alt="Tuwaiq Academy">
+        </figure>
       </div>
-      <p class="tracks-description" data-en="A selection of disciplines shaped by the projects I have worked on and the problems I enjoy solving."
-         data-ar="مجالات تعكس المشاريع التي عملت عليها، والتحديات التي أستمتع بتحويلها إلى حلول.">
-        A selection of disciplines shaped by the projects I have worked on and the problems I enjoy solving.
-      </p>
+
+      <div class="experience-summary">
+        <p class="experience-role" data-en="Trainee" data-ar="متدربة">Trainee</p>
+        <h3 class="experience-org" data-en="Tuwaiq Academy – Web App Development Using Python" data-ar="أكاديمية طويق – تطوير تطبيقات الويب باستخدام Python">Tuwaiq Academy – Web App Development Using Python</h3>
+        <div class="experience-duration">
+          <span class="experience-label" data-en="DURATION" data-ar="المدة">DURATION</span>
+          <p class="experience-track">
+            <span class="experience-track-start" data-en="July" data-ar="يوليو">July</span>
+            <i class="experience-rail" aria-hidden="true"><b class="experience-rail-fill"></b><b class="experience-rail-dot"></b></i>
+            <span class="experience-track-end" data-en="October 2026" data-ar="أكتوبر 2026">October 2026</span>
+          </p>
+        </div>
+      </div>
+
+        <ul class="experience-points">
+          <li data-en="Developed web applications using Python and Django, applying object-oriented programming and structured, reusable code."
+              data-ar="طوّرت تطبيقات ويب باستخدام Python و Django، مع تطبيق البرمجة كائنية التوجه وكتابة شيفرة منظمة وقابلة لإعادة الاستخدام.">Developed web applications using Python and Django, applying object-oriented programming and structured, reusable code.</li>
+          <li data-en="Designed and implemented responsive web interfaces using HTML and CSS, with a focus on structured and user-friendly layouts."
+              data-ar="صمّمت ونفّذت واجهات ويب متجاوبة باستخدام HTML و CSS، مع التركيز على تخطيطات منظمة وسهلة الاستخدام.">Designed and implemented responsive web interfaces using HTML and CSS, with a focus on structured and user-friendly layouts.</li>
+          <li data-en="Implemented core application functionality using Django models, ORM, forms, validation, templates, sessions, and cookies."
+              data-ar="نفّذت الوظائف الأساسية للتطبيقات باستخدام Django: النماذج (Models)، و ORM، والنماذج (Forms)، والتحقق من المدخلات، والقوالب (Templates)، والجلسات (Sessions)، وملفات تعريف الارتباط (Cookies).">Implemented core application functionality using Django models, ORM, forms, validation, templates, sessions, and cookies.</li>
+          <li data-en="Used Git and GitHub for version control and project management."
+              data-ar="استخدمت Git و GitHub لإدارة الإصدارات وإدارة المشاريع.">Used Git and GitHub for version control and project management.</li>
+          <li data-en="Applied technical knowledge through hands-on development projects during the intensive training program."
+              data-ar="طبّقت المعرفة التقنية من خلال مشاريع تطوير عملية خلال المعسكر التدريبي المكثف.">Applied technical knowledge through hands-on development projects during the intensive training program.</li>
+        </ul>
+    </article>
+  </section>
+
+  <section class="numbers-section section-shell" id="numbers" aria-labelledby="numbers-title">
+    <div class="section-topline"><span>04</span><i></i><span data-en="NUMBERS" data-ar="الأرقام">NUMBERS</span></div>
+
+    <div class="numbers-heading reveal">
+      <p class="eyebrow" data-en="MILESTONES" data-ar="محطات">MILESTONES</p>
+      <h2 class="numbers-title" id="numbers-title"><span data-en="Achievements" data-ar="إنجازات">Achievements</span> <em data-en="in numbers." data-ar="بالأرقـــــام">in numbers.</em></h2>
     </div>
-    <div class="tracks-grid">
-      <article class="track-item reveal"><span class="track-number">01</span><div><h3 data-en="Software Engineering" data-ar="هندسة البرمجيات">Software Engineering</h3><p data-en="Designing and building reliable digital solutions." data-ar="تصميم وبناء حلول رقمية موثوقة.">Designing and building reliable digital solutions.</p></div></article>
-      <article class="track-item reveal"><span class="track-number">02</span><div><h3 data-en="AI & Intelligent Systems" data-ar="الذكاء الاصطناعي والأنظمة الذكية">AI &amp; Intelligent Systems</h3><p data-en="Exploring intelligent experiences and language technologies." data-ar="استكشاف التجارب الذكية وتقنيات اللغة.">Exploring intelligent experiences and language technologies.</p></div></article>
-      <article class="track-item reveal"><span class="track-number">03</span><div><h3 data-en="Innovation & Prototyping" data-ar="الابتكار وبناء النماذج الأولية">Innovation &amp; Prototyping</h3><p data-en="Turning early ideas into testable concepts." data-ar="تحويل الأفكار الأولية إلى نماذج قابلة للتجربة.">Turning early ideas into testable concepts.</p></div></article>
-      <article class="track-item reveal"><span class="track-number">04</span><div><h3 data-en="Web Development" data-ar="تطوير الويب">Web Development</h3><p data-en="Creating responsive, user-focused web applications." data-ar="بناء تطبيقات ويب متجاوبة تتمحور حول المستخدم.">Creating responsive, user-focused web applications.</p></div></article>
+
+    <div class="numbers-list">
+
+      <article class="number-row reveal" aria-labelledby="number-title-1">
+        <div class="number-stage">
+          <p class="number-stat">
+            <span class="number-word" data-en="Top of Class" data-ar="من أوائل الدفعة">Top of Class</span>
+            <span class="number-figure">
+              <span class="number-value" data-count-to="4.5" data-decimals="2">4.50</span>
+              <span class="number-of">/ 5</span>
+            </span>
+          </p>
+          <div class="number-motif motif-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="is-half"></i></div>
+        </div>
+        <div class="number-copy">
+          <h3 class="number-title" id="number-title-1" data-en="Academic Excellence" data-ar="التميز الأكاديمي">Academic Excellence</h3>
+          <p class="number-label" data-en="GPA · Second Class Honors" data-ar="المعدل التراكمي · مرتبة الشرف الثانية">GPA · Second Class Honors</p>
+          <p class="number-desc" data-en="Graduated among the top-performing students of my cohort, earning a 4.50/5 GPA and Second Class Honors."
+             data-ar="تخرجت ضمن أوائل دفعتي، بمعدل 4.50 من 5، محققةً مرتبة الشرف الثانية.">Graduated among the top-performing students of my cohort, earning a 4.50/5 GPA and Second Class Honors.</p>
+        </div>
+      </article>
+
+      <article class="number-row reveal" aria-labelledby="number-title-2">
+        <div class="number-stage">
+          <p class="number-stat">
+            <span class="number-figure">
+              <span class="number-value" data-count-from="80" data-count-to="4">4</span><span class="number-unit" data-en="th" data-ar="">th</span>
+              <span class="number-of">/ 80</span>
+            </span>
+          </p>
+          <div class="number-motif motif-dots" aria-hidden="true"><i></i><i></i><i></i><i class="is-hot"></i></div>
+        </div>
+        <div class="number-copy">
+          <h3 class="number-title" id="number-title-2" data-en="Expo 2030 Riyadh Challenge" data-ar="تحدي إكسبو 2030 الرياض">Expo 2030 Riyadh Challenge</h3>
+          <p class="number-label" data-en="4th Place · 80 Competing Projects" data-ar="المركز الرابع · 80 مشروعًا مشاركًا">4th Place · 80 Competing Projects</p>
+          <p class="number-desc" data-en="Ranked 4th among 80 participating projects in the Expo 2030 Riyadh Challenge."
+             data-ar="حققنا المركز الرابع كأفضل مشروع من بين 80 مشروعًا مشاركًا في تحدي إكسبو 2030 الرياض.">Ranked 4th among 80 participating projects in the Expo 2030 Riyadh Challenge.</p>
+        </div>
+      </article>
+
+      <article class="number-row reveal" aria-labelledby="number-title-3">
+        <div class="number-stage">
+          <p class="number-stat">
+            <span class="number-word" data-en="Top" data-ar="أفضل">Top</span>
+            <span class="number-figure">
+              <span class="number-value" data-count-from="480" data-count-to="50">50</span>
+              <span class="number-of">/ 480</span>
+            </span>
+          </p>
+          <div class="number-motif motif-ticks" aria-hidden="true"></div>
+        </div>
+        <div class="number-copy">
+          <h3 class="number-title" id="number-title-3" data-en="SARYI | Saudi Space Agency" data-ar="ساري | وكالة الفضاء السعودية">SARYI | Saudi Space Agency</h3>
+          <p class="number-label" data-en="Semi-Finalist · Saudi Space Agency" data-ar="المرحلة ما قبل النهائية · وكالة الفضاء السعودية">Semi-Finalist · Saudi Space Agency</p>
+          <p class="number-desc" data-en="The only team from Shaqra University to advance to the semi-final stage, earning a place among the top 50 teams out of 480 participants."
+             data-ar="الفريق الوحيد من جامعة شقراء المتأهل إلى المرحلة ما قبل النهائية، ضمن أفضل 50 فريقًا من أصل 480 فريقًا مشاركًا في مسابقة وكالة الفضاء السعودية «ساري».">The only team from Shaqra University to advance to the semi-final stage, earning a place among the top 50 teams out of 480 participants.</p>
+        </div>
+      </article>
+
+      <article class="number-row reveal" aria-labelledby="number-title-4">
+        <div class="number-stage">
+          <p class="number-stat">
+            <span class="number-figure">
+              <span class="number-value" data-count-to="780">780</span><span class="number-unit is-plus">+</span>
+            </span>
+            <span class="number-word" data-en="Teams" data-ar="فريقًا">Teams</span>
+          </p>
+        </div>
+        <div class="number-copy">
+          <h3 class="number-title" id="number-title-4" data-en="Asir Innovates" data-ar="عسير تبتكر">Asir Innovates</h3>
+          <p class="number-label" data-en="Semi-Finalist · Innovation Challenge" data-ar="المرحلة ما قبل النهائية · تحدي الابتكار">Semi-Finalist · Innovation Challenge</p>
+          <p class="number-desc" data-en="Advanced to the semi-final stage among more than 780 participating teams."
+             data-ar="تأهلت إلى المرحلة ما قبل النهائية ضمن منافسة تجاوزت 780 فريقًا مشاركًا.">Advanced to the semi-final stage among more than 780 participating teams.</p>
+        </div>
+      </article>
+
     </div>
-    <div class="tracks-footer"><span>BUILD / LEARN / EXPLORE / CREATE</span><i></i></div>
   </section>
 
   <section class="projects-section section-shell" id="projects">
-    <div class="section-topline"><span>04</span><i></i><span data-en="SELECTED WORK" data-ar="أعمال مختارة">SELECTED WORK</span></div>
+    <div class="section-topline"><span>05</span><i></i><span data-en="SELECTED WORK" data-ar="أعمال مختارة">SELECTED WORK</span></div>
     <div class="projects-heading reveal">
-      <div><p class="eyebrow" data-en="IDEAS INTO REALITY" data-ar="من الفكرة إلى الواقع">IDEAS INTO REALITY</p><h2 data-en="Selected" data-ar="مختارات">Selected</h2><h2 class="projects-script" data-en="projects." data-ar="من أعمالي.">projects.</h2></div>
+      <div><p class="eyebrow" data-en="IDEAS INTO REALITY" data-ar="من الفكرة إلى الواقع">IDEAS INTO REALITY</p><h2 data-en="Selected" data-ar="مُختارات">Selected</h2><h2 class="projects-script" data-en="projects." data-ar= "   مــن أعمالي">projects.</h2></div>
       <p data-en="A closer look at projects, experiments, and ideas brought to life."
          data-ar="نظرة أقرب على مشاريع وتجارب وأفكار تحوّلت إلى واقع.">A closer look at projects, experiments, and ideas brought to life.</p>
     </div>
-    <div class="project-timeline" id="project-list" aria-live="polite">
-      <div class="projects-loading" data-en="Loading projects…" data-ar="جارٍ تحميل المشاريع…">Loading projects…</div>
+    <nav class="timeline-nav reveal" aria-label="Projects timeline" data-en-label="Projects timeline" data-ar-label="الخط الزمني للمشاريع">
+      <a class="timeline-nav-item" href="#project-bayyen" data-timeline-link><span class="timeline-nav-year">2026</span><span class="timeline-nav-name" data-en="Bayyen" data-ar="بيّن">Bayyen</span></a>
+      <a class="timeline-nav-item" href="#project-dst" data-timeline-link><span class="timeline-nav-year">2026</span><span class="timeline-nav-name">DST Photobooth</span></a>
+      <a class="timeline-nav-item" href="#project-asir360" data-timeline-link><span class="timeline-nav-year">2025</span><span class="timeline-nav-name" data-en="Asir360" data-ar="عسير 360">Asir360</span></a>
+      <a class="timeline-nav-item" href="#project-planetstalk" data-timeline-link><span class="timeline-nav-year">2024</span><span class="timeline-nav-name">PlanetsTalk</span></a>
+    </nav>
+
+    <div class="project-timeline" id="project-list">
+      <span class="timeline-progress" aria-hidden="true"></span>
+
+      <!-- Project 01 — Bayyen (2026) -->
+      <article class="project-entry timeline-entry reveal" id="project-bayyen" data-timeline-entry aria-labelledby="project-title-1">
+        <div class="timeline-marker" aria-hidden="true"><span>01</span><span class="timeline-date">2026</span></div>
+        <div class="project-content timeline-content">
+          <div class="project-meta"><span data-en="PROJECT 01 — BAYYEN" data-ar="المشروع 01 — بيّن">PROJECT 01 — BAYYEN</span><time datetime="2026">2026</time></div>
+          <h3 class="project-title" id="project-title-1" data-en="Bayyen for Every Challenge, Fazza for Every Field" data-ar="بيّــــن لكل تحدي، و فـــزّاع لكل ميدان">Bayyen for Every Challenge, Fazza for Every Field</h3>
+          <p class="project-description" data-en="The Bayyen platform manages construction projects, from task assignment to reviews, and is connected to a field robot that transmits environmental readings and a live video stream. The project took fourth place for best project out of 80 projects nationwide in the Expo 2030 Riyadh Challenge (Misk Foundation × Tuwaiq Academy)."
+             data-ar="منصة «بيّن» منظومة رقمية لإدارة وتنسيق مشاريع البناء، تنظم دورة العمل من توزيع المهام ومتابعة تنفيذها إلى المراجعات والاعتمادات، مع تكاملها مع روبوت ميداني «فزاع» ينقل قراءات البيئة والبث المباشر من موقع المشروع. تجمع المنصة بين إدارة العمليات ومراقبة الواقع الميداني، لتعزيز التنسيق وتوفير رؤية أكثر وضوحًا لسير العمل..">The Bayyen platform manages construction projects, from task assignment to reviews, and is connected to a field robot that transmits environmental readings and a live video stream. The project took fourth place for best project out of 80 projects nationwide in the Expo 2030 Riyadh Challenge (Misk Foundation × Tuwaiq Academy).</p>
+          <div class="project-details">
+            <div class="project-details-block">
+              <h4 class="project-subhead" data-en="TECHNICAL DETAILS" data-ar="التفاصيل التقنية">TECHNICAL DETAILS</h4>
+              <ul class="project-points">
+                <li data-en="Python and Django backend: task assignment, progress tracking, and multi-stage reviews" data-ar="Backend بـ Python و Django: توزيع المهام، تتبع التقدم، ومراجعات متعددة المراحل">Python and Django backend: task assignment, progress tracking, and multi-stage reviews</li>
+                <li data-en="Role-based permissions and dedicated dashboards for three parties, with a relational database design" data-ar="صلاحيات حسب الدور ولوحات تحكم مخصصة لثلاث أطراف، مع تصميم قاعدة بيانات علائقية">Role-based permissions and dedicated dashboards for three parties, with a relational database design</li>
+                <li data-en="Platform integration with Fazza, an ESP32 robot that sends real-time environmental readings over WebSocket along with a live camera stream" data-ar="ربط المنصة مع Fazza، روبوت ESP32 يرسل قراءات البيئة لحظياً عبر WebSocket وبث الكاميرا المباشر">Platform integration with Fazza, an ESP32 robot that sends real-time environmental readings over WebSocket along with a live camera stream</li>
+              </ul>
+            </div>
+            <div class="project-highlight">
+              <h4 class="project-subhead" data-en="ACHIEVEMENT" data-ar="الإنجاز">ACHIEVEMENT</h4>
+              <p data-en="4th place out of 80 projects nationwide in the Expo 2030 Riyadh Challenge (Misk Foundation × Tuwaiq Academy)." data-ar="المركز الرابع من أصل 80 مشروعًا على مستوى المملكة في تحدي إكسبو 2030 الرياض (مؤسسة مسك × أكاديمية طويق).">4th place out of 80 projects nationwide in the Expo 2030 Riyadh Challenge (Misk Foundation × Tuwaiq Academy).</p>
+            </div>
+          </div>
+          <div class="project-media project-media-pair">
+            <figure class="media-frame" style="--ratio: 1.7439;">
+              <img src="{% static 'images/projects/fazzaa.jpg' %}" width="1280" height="734" loading="lazy" decoding="async" alt="Bayyen platform — Fazza live robot monitoring dashboard">
+            </figure>
+            <figure class="media-frame is-portrait" style="--ratio: 0.5625;">
+              <img src="{% static 'images/projects/bayyen.jpg' %}" width="720" height="1280" loading="lazy" decoding="async" alt="Fazza field robot">
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 02 — DST Photobooth (2026) -->
+      <article class="project-entry timeline-entry reveal" id="project-dst" data-timeline-entry aria-labelledby="project-title-2">
+        <div class="timeline-marker" aria-hidden="true"><span>02</span><span class="timeline-date">2026</span></div>
+        <div class="project-content timeline-content">
+          <div class="project-meta"><span data-en="PROJECT 02 — DST PHOTOBOOTH" data-ar="المشروع 02 — DST Photobooth">PROJECT 02 — DST PHOTOBOOTH</span><time datetime="2026">2026</time></div>
+          <h3 class="project-title" id="project-title-2" data-en="DST Photobooth Website" data-ar="DST Photobooth موقــع إلكتروني
+">DST Photobooth Website</h3>
+          <p class="project-description" data-en="I turned a photography and events business’s need into a complete booking website: clients choose a package and book with ease, while management tracks every booking from a single dashboard."
+             data-ar="حوّلت احتياج بزنس تصوير وفعاليات إلى موقع حجز متكامل: العميل يختار الباقة ويحجز بسهولة، والإدارة تتابع كل الحجوزات من لوحة وحدة.">I turned a photography and events business’s need into a complete booking website: clients choose a package and book with ease, while management tracks every booking from a single dashboard.</p>
+          <div class="project-details">
+            <div class="project-details-block">
+              <h4 class="project-subhead" data-en="TECHNICAL DETAILS" data-ar="التفاصيل التقنية">TECHNICAL DETAILS</h4>
+              <ul class="project-points">
+                <li data-en="Responsive Arabic interface showcasing packages and services" data-ar="واجهة عربية متجاوبة تعرض الباقات والخدمات">Responsive Arabic interface showcasing packages and services</li>
+                <li data-en="Python and Django backend: booking system, input validation, and an admin dashboard" data-ar="Backend بـ Python و Django: نظام حجوزات، تحقق من المدخلات، ولوحة إدارة">Python and Django backend: booking system, input validation, and an admin dashboard</li>
+                <li data-en="Live in production on PythonAnywhere" data-ar="منشور فعلياً على PythonAnywhere">Live in production on PythonAnywhere</li>
+              </ul>
+            </div>
+          </div>
+          <a class="pill-button project-live-button" href="https://dstphotobooth.pythonanywhere.com/" target="_blank" rel="noopener noreferrer"><span data-en="Explore Live Project ↗" data-ar="زيارة الموقع ↗">Explore Live Project ↗</span></a>
+          <div class="project-media project-media-single">
+            <figure class="media-frame" style="--ratio: 1.7624;">
+              <img src="{% static 'images/projects/dst-main-visual.jpg' %}" width="1958" height="1111" loading="lazy" decoding="async" alt="DST Photobooth website — main page">
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 03 — Asir360 (2025) -->
+      <article class="project-entry timeline-entry reveal" id="project-asir360" data-timeline-entry aria-labelledby="project-title-3">
+        <div class="timeline-marker" aria-hidden="true"><span>03</span><span class="timeline-date">2025</span></div>
+        <div class="project-content timeline-content">
+          <div class="project-meta"><span data-en="PROJECT 03 — ASIR360" data-ar="المشروع 03 — عسير 360">PROJECT 03 — ASIR360</span><time datetime="2025">2025</time></div>
+          <h3 class="project-title" id="project-title-3" data-en="Asir 360 — Asir360" data-ar="عسير 360 — Asir360">Asir 360 — Asir360</h3>
+          <dl class="project-facts">
+            <div><dt data-en="CATEGORY" data-ar="التصنيف">CATEGORY</dt><dd data-en="Smart Tourism App" data-ar="تطبيق سياحي ذكي">Smart Tourism App</dd></div>
+            <div><dt data-en="EVENT" data-ar="التحدي">EVENT</dt><dd data-en="Asir Innovates Hackathon 2025" data-ar="هاكاثون عسير تبتكر 2025">Asir Innovates Hackathon 2025</dd></div>
+          </dl>
+          <p class="project-description" data-en="A project to develop an app that delivers a smart, interactive tourism experience for exploring the Asir region." data-ar="مشروع يهدف إلى تطوير تطبيق يقدم تجربة سياحية ذكية وتفاعلية لاستكشاف منطقة عسير.">A project to develop an app that delivers a smart, interactive tourism experience for exploring the Asir region.</p>
+          <p class="project-description" data-en="I co-led the project’s concept and development, and contributed to designing the user experience and interfaces." data-ar="شاركت في قيادة فكرة المشروع وتطويره، والمساهمة في تصميم تجربة المستخدم والواجهات.">I co-led the project’s concept and development, and contributed to designing the user experience and interfaces.</p>
+          <p class="project-description" data-en="The project qualified among the participating teams in the challenge, which brought together 780 teams." data-ar="تأهل المشروع ضمن الفرق المشاركة في التحدي، الذي ضم 780 فريقًا.">The project qualified among the participating teams in the challenge, which brought together 780 teams.</p>
+          <div class="project-media project-media-asir">
+            <figure class="media-frame media-logo-panel is-cutout">
+              <img src="{% static 'images/projects/asir360-logo-circle-transparent.png' %}" width="1200" height="1200" loading="lazy" decoding="async" alt="Asir360 logo">
+            </figure>
+            <figure class="media-frame is-portrait media-phone is-cutout">
+              <img src="{% static 'images/projects/asir360-phone-transparent.png' %}" width="953" height="1945" loading="lazy" decoding="async" alt="Asir360 app screen">
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 04 — PlanetsTalk (2024) -->
+      <article class="project-entry timeline-entry reveal" id="project-planetstalk" data-timeline-entry aria-labelledby="project-title-4">
+        <div class="timeline-marker" aria-hidden="true"><span>04</span><span class="timeline-date">2024</span></div>
+        <div class="project-content timeline-content">
+          <div class="project-meta"><span data-en="PROJECT 04 — PLANETSTALK" data-ar="المشروع 04 — PlanetsTalk">PROJECT 04 — PLANETSTALK</span><time datetime="2024">2024</time></div>
+          <h3 class="project-title" id="project-title-4">PlanetsTalk</h3>
+          <dl class="project-facts">
+            <div><dt data-en="CATEGORY" data-ar="التصنيف">CATEGORY</dt><dd data-en="Interactive Educational Game" data-ar="لعبة تعليمية تفاعلية">Interactive Educational Game</dd></div>
+            <div><dt data-en="EVENT" data-ar="التحدي">EVENT</dt><dd data-en="NASA Space Apps Challenge 2024" data-ar="تحدي NASA Space Apps Challenge 2024">NASA Space Apps Challenge 2024</dd></div>
+            <div><dt data-en="FIELDS" data-ar="المجالات">FIELDS</dt><dd data-en="Artificial Intelligence · Scientific Data · Interactive Design" data-ar="الذكاء الاصطناعي · البيانات العلمية · التصميم التفاعلي">Artificial Intelligence · Scientific Data · Interactive Design</dd></div>
+          </dl>
+          <p class="project-description" data-en="An AI-powered interactive educational app built on NASA’s exoplanet data." data-ar="مشروع تطبيق تعليمي تفاعلي مدعوم بالذكاء الاصطناعي، يعتمد على بيانات الكواكب الخارجية (Exoplanets) التابعة لوكالة ناسا.">An AI-powered interactive educational app built on NASA’s exoplanet data.</p>
+          <p class="project-description" data-en="I contributed to developing the project and led the design of the user experience, interfaces, and prototype." data-ar="شاركت في تطوير المشروع، وتوليت قيادة تصميم تجربة المستخدم والواجهات والنموذج الأولي.">I contributed to developing the project and led the design of the user experience, interfaces, and prototype.</p>
+          <div class="project-media project-media-pair">
+            <figure class="media-frame" style="--ratio: 1.8659;">
+              <img src="{% static 'images/projects/planetstalk1.jpg' %}" width="1280" height="686" loading="lazy" decoding="async" alt="PlanetsTalk — Engaging Exoplanet Education for All">
+            </figure>
+            <figure class="media-frame is-portrait is-cutout" style="--ratio: 0.5961;">
+              <img src="{% static 'images/projects/planetstalk2-transparent.png' %}" width="763" height="1280" loading="lazy" decoding="async" alt="PlanetsTalk app — Brain Teaser quiz screen">
+            </figure>
+          </div>
+        </div>
+      </article>
     </div>
-    <noscript><p class="projects-fallback">JavaScript is required to load the project gallery.</p></noscript>
   </section>
 
   <section class="contact-section section-shell" id="contact">
-    <div class="section-topline"><span>05</span><i></i><span data-en="CONTACT" data-ar="تواصل">CONTACT</span></div>
+    <div class="section-topline"><span>06</span><i></i><span data-en="CONTACT" data-ar="تواصل">CONTACT</span></div>
     <div class="contact-content reveal">
       <p class="eyebrow" data-en="OPEN TO OPPORTUNITIES" data-ar="منفتحة على الفرص">OPEN TO OPPORTUNITIES</p>
       <h2><span data-en="LET’S" data-ar="لنتواصل">LET’S</span><em data-en="connect." data-ar="معًا.">connect.</em></h2>
@@ -111,7 +355,7 @@
         <a class="contact-card" href="https://github.com/TaifAlosaimi" target="_blank" rel="noopener noreferrer"><span class="contact-icon github-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z"/></svg></span><span class="contact-card-copy"><strong>GitHub</strong><small data-en="View my work" data-ar="اطّلع على أعمالي">View my work</small></span><span class="contact-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       </div>
     </div>
-    <div class="contact-footer"><span>BUILD / LEARN / EXPLORE / CREATE</span><i></i><small>© <span id="current-year"></span> TAIF ALOSAIMI</small></div>
+    <div class="contact-footer"><i></i><small>© <span id="current-year"></span> TAIF ALOSAIMI</small></div>
   </section>
 </main>
 {% endblock %}

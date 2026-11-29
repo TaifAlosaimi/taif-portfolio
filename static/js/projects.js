@@ -1,99 +1,124 @@
 (() => {
-  const API_URL = "/api/projects/";
-  const list = document.getElementById("project-list");
+  /*
+   * Projects timeline — interaction layer.
+   * The four projects are rendered in home.html and translated by language.js
+   * (data-en / data-ar). This script only adds the interactive behaviour:
+   *   • the timeline line fills as the visitor scrolls through the projects,
+   *   • the project in view gets an active marker and an active navigator pill,
+   *   • navigator pills scroll to their project, clear of the fixed header and sticky navigator.
+   */
+  document.addEventListener("DOMContentLoaded", () => {
+    const timeline = document.getElementById("project-list");
+    const nav = document.querySelector(".timeline-nav");
+    if (!timeline) return;
 
-  const copy = {
-    en: { loading: "Loading projects…", empty: "Projects will appear here once they are added through the admin dashboard.", error: "Projects could not be loaded. Please try again later.", image: "Project image" },
-    ar: { loading: "جارٍ تحميل المشاريع…", empty: "ستظهر المشاريع هنا بعد إضافتها من لوحة الإدارة.", error: "تعذّر تحميل المشاريع حاليًا. حاولي مرة أخرى لاحقًا.", image: "صورة المشروع" }
-  };
+    const entries = Array.from(timeline.querySelectorAll("[data-timeline-entry]"));
+    const links = Array.from(document.querySelectorAll("[data-timeline-link]"));
+    if (!entries.length) return;
 
-  function currentLanguage() {
-    return document.documentElement.lang === "ar" ? "ar" : "en";
-  }
+    const header = document.querySelector(".site-header");
+    let activeIndex = -1;
+    let ticking = false;
 
-  function make(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
+    const stickyOffset = () => (header?.offsetHeight || 0) + (nav?.offsetHeight || 0) + 24;
 
-  function renderProjects(projects) {
-    if (!list) return;
-    list.replaceChildren();
-
-    if (!projects.length) {
-      list.append(make("p", "projects-empty", copy[currentLanguage()].empty));
-      return;
+    function setActive(index) {
+      if (index === activeIndex) return;
+      activeIndex = index;
+      entries.forEach((entry, i) => entry.classList.toggle("is-active", i === index));
+      links.forEach((link, i) => {
+        const isActive = i === index;
+        link.classList.toggle("is-active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "true");
+          // Keep the active pill visible when the navigator scrolls horizontally on small screens.
+          if (nav && nav.scrollWidth > nav.clientWidth) {
+            const navBox = nav.getBoundingClientRect();
+            const linkBox = link.getBoundingClientRect();
+            if (linkBox.left < navBox.left || linkBox.right > navBox.right) {
+              nav.scrollLeft += linkBox.left - navBox.left - (navBox.width - linkBox.width) / 2;
+            }
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
     }
 
-    projects.forEach((project, index) => {
-      const lang = currentLanguage();
-      const article = make("article", `project-entry reveal ${index % 2 ? "project-entry-reverse" : ""}`);
-      article.dataset.projectId = String(project.id);
+    function update() {
+      ticking = false;
+      const anchor = window.innerHeight * 0.45;
+      const box = timeline.getBoundingClientRect();
 
-      const marker = make("div", "timeline-marker");
-      marker.append(make("span", "", String(index + 1).padStart(2, "0")));
-      if (project.project_date) {
-        const projectDate = new Date(`${project.project_date}T12:00:00`);
-        const locale = lang === "ar" ? "ar-SA-u-ca-gregory" : "en";
-        const dateLabel = new Intl.DateTimeFormat(locale, { month: "short", year: "numeric" }).format(projectDate);
-        const date = make("time", "timeline-date", dateLabel.toUpperCase());
-        date.dateTime = project.project_date;
-        marker.append(date);
-      }
-      const content = make("div", "project-content");
-      const meta = make("div", "project-meta");
-      meta.append(make("span", "", `PROJECT ${String(index + 1).padStart(2, "0")}`));
-      meta.append(make("span", "", String(project.display_order).padStart(2, "0")));
-      const title = make("h3", "project-title", project[`title_${lang}`] || project.title_en || "");
-      const description = make("p", "project-description", project[`description_${lang}`] || project.description_en || "");
-      const images = make("div", "project-images");
+      const progress = Math.min(Math.max((anchor - box.top) / Math.max(box.height, 1), 0), 1);
+      timeline.style.setProperty("--timeline-progress", progress.toFixed(4));
 
-      [project.image_one, project.image_two].forEach((imagePath, imageIndex) => {
-        if (!imagePath) return;
-        const frame = make("figure", `project-image-frame project-image-${imageIndex + 1}`);
-        const image = document.createElement("img");
-        image.src = imagePath.startsWith("http") ? imagePath : `/media/${imagePath.replace(/^\/?media\//, "")}`;
-        image.alt = `${copy[lang].image} ${imageIndex + 1}: ${project[`title_${lang}`] || project.title_en || ""}`;
-        image.loading = "lazy";
-        image.decoding = "async";
-        image.addEventListener("error", () => frame.classList.add("image-unavailable"), { once: true });
-        frame.append(image);
-        images.append(frame);
+      let current = -1;
+      entries.forEach((entry, i) => {
+        if (entry.getBoundingClientRect().top <= anchor) current = i;
       });
+      setActive(current);
+    }
 
-      content.append(meta, title, description, images);
-      article.append(marker, content);
-      list.append(article);
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+
+    links.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - stickyOffset();
+        window.scrollTo({ top: Math.max(top, 0) }); // smoothness follows the site's CSS scroll-behavior / reduced-motion setting
+        history.replaceState(null, "", link.getAttribute("href"));
+      });
     });
 
-    document.dispatchEvent(new CustomEvent("portfolio:projectsrendered"));
-  }
-
-  async function loadProjects() {
-    if (!list) return;
-    list.replaceChildren(make("p", "projects-loading", copy[currentLanguage()].loading));
-    try {
-      const response = await fetch(API_URL, { headers: { Accept: "application/json" } });
-      if (!response.ok) throw new Error(`API responded with ${response.status}`);
-      const payload = await response.json();
-      const projects = Array.isArray(payload) ? payload : (payload.results || []);
-      renderProjects(projects);
-    } catch (error) {
-      console.error("Portfolio projects API error:", error);
-      list.replaceChildren(make("p", "projects-error", copy[currentLanguage()].error));
+    function translateNavLabel(language) {
+      const label = nav?.dataset[language === "ar" ? "arLabel" : "enLabel"];
+      if (label) nav.setAttribute("aria-label", label);
     }
-  }
 
-  document.addEventListener("DOMContentLoaded", loadProjects);
-  document.addEventListener("portfolio:languagechange", () => {
-    if (list?.querySelector(".project-entry")) {
-      loadProjects();
-    } else if (list?.querySelector(".projects-empty")) {
-      list.replaceChildren(make("p", "projects-empty", copy[currentLanguage()].empty));
-    } else if (list?.querySelector(".projects-error")) {
-      list.replaceChildren(make("p", "projects-error", copy[currentLanguage()].error));
-    }
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    document.addEventListener("portfolio:languagechange", (event) => {
+      translateNavLabel(event.detail?.language);
+      requestUpdate(); // text length changes between languages, so positions are recalculated
+    });
+
+    translateNavLabel(document.documentElement.lang);
+    update();
+
+    /* Project images — gentle 3D tilt toward the pointer, with the light following it.
+       Mouse/trackpad only; touch devices get the CSS press feedback instead. */
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const MAX_TILT_DEG = 3;
+    timeline.querySelectorAll(".media-frame").forEach((frame) => {
+      let frameId = 0;
+      frame.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || !finePointer.matches || reducedMotion.matches) return;
+        const box = frame.getBoundingClientRect();
+        const x = (event.clientX - box.left) / box.width;
+        const y = (event.clientY - box.top) / box.height;
+        window.cancelAnimationFrame(frameId);
+        frameId = window.requestAnimationFrame(() => {
+          frame.style.setProperty("--tilt-y", `${((x - 0.5) * 2 * MAX_TILT_DEG).toFixed(2)}deg`);
+          frame.style.setProperty("--tilt-x", `${((0.5 - y) * 2 * MAX_TILT_DEG).toFixed(2)}deg`);
+          frame.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+          frame.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+        });
+      });
+      frame.addEventListener("pointerleave", () => {
+        window.cancelAnimationFrame(frameId);
+        ["--tilt-x", "--tilt-y", "--mx", "--my"].forEach((property) => frame.style.removeProperty(property));
+      });
+    });
+    // iOS Safari only applies :active (the press feedback) when a touch listener is present.
+    document.addEventListener("touchstart", () => {}, { passive: true });
   });
 })();

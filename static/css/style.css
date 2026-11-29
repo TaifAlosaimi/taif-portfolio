@@ -9,6 +9,7 @@
   --ink: #241b1b;
   --muted: #746b66;
   --line: rgba(244, 239, 232, .38);
+  --projects-bg: #efe6d8;
   --serif: "Times New Roman", Times, serif;
   --sans: "Source Sans Pro", Arial, sans-serif;
   --arabic: "Tajawal", Tahoma, sans-serif;
@@ -26,8 +27,11 @@ button { font: inherit; }
 .skip-link:focus { top: 12px; }
 .site-header { position: fixed; z-index: 50; top: 0; left: 0; width: 100%; height: 72px; padding: 0 var(--page-gutter); display: flex; align-items: center; justify-content: space-between; color: var(--cream); transition: background .35s ease, backdrop-filter .35s ease; }
 .site-header.is-scrolled { background: rgba(27, 17, 19, .72); backdrop-filter: blur(14px); }
-.brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; flex: 0 0 42px; overflow: hidden; border-radius: 50%; }
-.brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.brand-mark { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; flex: 0 0 42px; overflow: hidden; border-radius: 50%; }
+/* The monogram is a square embossed "TA" on paper; zooming the image in keeps the letters legible in the small circle. */
+.brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; transform: scale(1.6); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.brand-mark:hover img, .brand-mark:focus-visible img { transform: scale(1.72) rotate(-4deg); }
+.brand-mark:active img { transform: scale(1.54); }
 .desktop-nav { display: flex; gap: clamp(18px, 3vw, 42px); margin-left: auto; margin-right: 34px; }
 .desktop-nav a, .language-toggle { font: 500 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(244,239,232,.82); }
 .desktop-nav a { position: relative; padding: 9px 0; }
@@ -68,29 +72,161 @@ button { font: inherit; }
 .pill-outline { border: 1px solid rgba(244,239,232,.5); color: var(--cream); }
 .button-icon { font-size: 18px; line-height: 1; }
 .button-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cream); }
-.motto { display: flex; align-items: center; gap: 15px; margin-top: auto; padding-top: 32px; color: rgba(244,239,232,.64); font: 500 8px/1 var(--sans); letter-spacing: .24em; }
 
 .about-art { position: relative; min-height: 610px; display: grid; place-items: center; overflow: hidden; background: #eee9e1; }
 .about-art::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.25), transparent 55%); pointer-events: none; }
 .about-art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; mix-blend-mode: normal; filter: none; }
 .art-caption { position: absolute; bottom: 30px; right: 32px; color: rgba(74,56,48,.5); font: 500 8px var(--sans); letter-spacing: .25em; }
-.tracks-section { background: var(--taupe); color: var(--ink); padding: clamp(38px, 5vw, 70px) clamp(24px, 5vw, 76px) 34px; }
-.tracks-section .section-topline { color: rgba(38,28,26,.58); }
-.tracks-intro { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding: clamp(45px, 7vw, 90px) 0 38px; }
-.tracks-section .eyebrow, .projects-section .eyebrow, .contact-section .eyebrow { color: rgba(38,28,26,.55); margin-top: 0; }
-.tracks-title { margin: 0; display: flex; align-items: baseline; gap: 20px; font: 400 clamp(36px, 5vw, 68px)/1 var(--serif); letter-spacing: -.04em; }
-.tracks-number { font-size: clamp(74px, 10vw, 140px); color: var(--cream); letter-spacing: -.07em; }
-.tracks-description { max-width: 310px; margin: 0 0 8px; font: 400 16px/1.45 var(--serif); color: rgba(36,27,27,.72); }
-.tracks-grid { border-top: 1px solid rgba(36,27,27,.28); }
-.track-item { display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: center; padding: 22px 0; border-bottom: 1px solid rgba(36,27,27,.25); }
-.track-item.reveal { transform: translateY(10px); transition: opacity .75s ease, transform .75s ease; }
-.track-number { color: rgba(36,27,27,.55); font: 400 12px var(--serif); letter-spacing: .1em; }
-.track-item h3 { margin: 0 0 5px; font: 400 clamp(22px, 2.5vw, 32px)/1.1 var(--serif); }
-.track-item p { margin: 0; color: rgba(36,27,27,.63); font: 400 13px/1.4 var(--sans); }
-.tracks-footer { display: flex; align-items: center; gap: 15px; padding-top: 25px; color: rgba(36,27,27,.6); font: 600 8px var(--sans); letter-spacing: .23em; }
-.tracks-footer i { height: 1px; background: rgba(36,27,27,.28); flex: 1; }
+.projects-section .eyebrow, .contact-section .eyebrow { color: rgba(38,28,26,.55); margin-top: 0; }
 
-.projects-section { position: relative; overflow: hidden; padding: clamp(40px, 5vw, 72px) clamp(24px, 5vw, 76px) clamp(70px, 9vw, 130px); background: #f1ece5; color: var(--ink); }
+/* ------------------------------------------------------------------
+   Numbers — achievements told through large, counting figures.
+   Replaces the retired Tracks section. Every rule below is scoped to
+   .numbers-section, .numbers-*, .number-* or .motif-*.
+------------------------------------------------------------------- */
+.numbers-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(40px, 5vw, 72px) clamp(24px, 5vw, 76px) clamp(60px, 8vw, 110px);
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 90% 2%, rgba(126,75,75,.3), transparent 44%),
+    radial-gradient(ellipse at 4% 100%, rgba(126,75,75,.16), transparent 42%),
+    linear-gradient(160deg, var(--plum), var(--plum-deep) 66%);
+}
+.numbers-heading { padding: clamp(50px, 7vw, 96px) 0 clamp(34px, 5vw, 64px); }
+.numbers-heading .eyebrow { margin: 0 0 16px; }
+.numbers-title { margin: 0; font: 400 clamp(54px, 7vw, 94px)/.9 var(--serif); letter-spacing: -.055em; color: var(--cream); }
+.numbers-title span, .numbers-title em { display: block; }
+.numbers-title em { margin-top: .04em; color: var(--taupe); font: 400 clamp(66px, 8vw, 110px)/.92 var(--script); letter-spacing: 0; }
+
+.numbers-list { border-top: 1px solid rgba(244,239,232,.22); }
+.number-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  column-gap: clamp(20px, 3.5vw, 56px);
+  align-items: center;
+  padding: clamp(30px, 4.2vw, 56px) 0;
+  border-bottom: 1px solid rgba(244,239,232,.22);
+}
+.number-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -14px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(244,239,232,.07), transparent 72%);
+  transition: opacity .5s ease;
+}
+.number-row::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -1px;
+  width: 0;
+  height: 1px;
+  background: var(--cream);
+  transition: width .7s cubic-bezier(.2,.7,.2,1);
+}
+.number-row:hover::before { opacity: 1; }
+.number-row:hover::after { width: 100%; }
+
+
+.number-stage { min-width: 0; display: flex; flex-direction: column; gap: clamp(16px, 2vw, 26px); }
+.number-stat { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .14em; row-gap: .08em; font: 400 clamp(58px, 8vw, 122px)/.86 var(--serif); letter-spacing: -.065em; color: var(--cream); }
+.number-figure { display: inline-flex; align-items: baseline; direction: ltr; unicode-bidi: isolate; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.number-row:hover .number-figure { transform: translateX(8px); }
+.number-value { font-variant-numeric: tabular-nums; text-shadow: 0 3px 30px rgba(0,0,0,.22); transition: text-shadow .6s ease; }
+.number-row:hover .number-value { text-shadow: 0 0 44px rgba(244,239,232,.22); }
+.number-of { margin-inline-start: .32em; font-size: .3em; letter-spacing: 0; color: rgba(244,239,232,.55); }
+.number-unit { align-self: flex-start; margin-top: .14em; margin-inline-start: .06em; font-size: .3em; letter-spacing: 0; color: var(--taupe); }
+.number-unit.is-plus { margin-top: .02em; font-size: .56em; }
+.number-word { font: 400 max(.28em, 24px)/1 var(--script); letter-spacing: 0; color: var(--taupe); }
+
+.number-copy { min-width: 0; max-width: 430px; }
+.number-title { margin: 0 0 9px; font: 400 clamp(22px, 2.5vw, 32px)/1.1 var(--serif); letter-spacing: -.02em; color: var(--cream); }
+.number-label { margin: 0 0 14px; font: 600 11px/1.6 var(--sans); letter-spacing: .12em; color: var(--taupe); }
+.number-desc { margin: 0; font: 400 clamp(14px, 1.15vw, 16px)/1.65 var(--sans); color: rgba(244,239,232,.83); }
+
+/* Visual motifs — each achievement gets its own thin-line signature. */
+.number-motif { direction: ltr; align-self: flex-start; position: relative; max-width: 100%; }
+
+/* 01 · a five-point scale, four and a half segments filled */
+.motif-scale { display: flex; gap: 6px; width: min(100%, 360px); }
+.motif-scale i { position: relative; flex: 1 1 0; height: 4px; overflow: hidden; background: rgba(244,239,232,.2); }
+.motif-scale i::after { content: ""; position: absolute; inset: 0; background: var(--cream); transform-origin: left center; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.motif-scale i.is-half::after { right: 50%; }
+.motif-scale i:nth-child(1)::after { transition-delay: .15s; }
+.motif-scale i:nth-child(2)::after { transition-delay: .3s; }
+.motif-scale i:nth-child(3)::after { transition-delay: .45s; }
+.motif-scale i:nth-child(4)::after { transition-delay: .6s; }
+.motif-scale i:nth-child(5)::after { transition-delay: .75s; }
+
+/* 02 · eighty dots (20 × 4), the fourth one lit */
+.motif-dots {
+  --dot: clamp(11px, 1.15vw, 16px);
+  width: calc(var(--dot) * 20);
+  height: calc(var(--dot) * 4);
+  background: radial-gradient(circle at 50% 50%, rgba(244,239,232,.3) 1.5px, transparent 2px) 0 0 / var(--dot) var(--dot);
+  clip-path: inset(-14px -14px -14px -14px);
+  transition: clip-path 1.2s cubic-bezier(.2,.7,.2,1) .2s;
+}
+.motif-dots i { position: absolute; top: 0; width: var(--dot); height: var(--dot); display: grid; place-items: center; }
+.motif-dots i::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--taupe); }
+.motif-dots i:nth-child(2) { left: var(--dot); }
+.motif-dots i:nth-child(3) { left: calc(var(--dot) * 2); }
+.motif-dots i:nth-child(4) { left: calc(var(--dot) * 3); }
+.motif-dots i.is-hot::before { width: 9px; height: 9px; background: var(--cream); box-shadow: 0 0 0 5px rgba(244,239,232,.16), 0 0 22px rgba(244,239,232,.4); }
+
+/* 03 · 480 teams as 48 ticks (one tick = ten teams), the first five lit */
+.motif-ticks {
+  width: min(100%, 432px);
+  height: 28px;
+  background: repeating-linear-gradient(90deg, rgba(244,239,232,.3) 0, rgba(244,239,232,.3) 1.5px, transparent 1.5px, transparent calc(100% / 48));
+}
+.motif-ticks::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: 0;
+  width: calc(100% * 5 / 48);
+  background: repeating-linear-gradient(90deg, var(--cream) 0, var(--cream) 1.5px, transparent 1.5px, transparent calc(100% / 5));
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1s cubic-bezier(.2,.7,.2,1) .35s;
+}
+
+/* Entrance states apply only when main.js confirms motion is allowed. */
+html.has-numbers-motion .number-row:not(.is-live) .motif-scale i::after { transform: scaleX(0); }
+html.has-numbers-motion .number-row:not(.is-live) .motif-dots { clip-path: inset(-14px 100% -14px -14px); }
+html.has-numbers-motion .number-row:not(.is-live) .motif-ticks::after { clip-path: inset(0 100% 0 0); }
+
+/* Numbers — Arabic */
+.is-arabic .numbers-section { text-align: right; }
+.is-arabic .numbers-title, .is-arabic .number-title, .is-arabic .number-word { font-family: var(--arabic-heading); letter-spacing: 0; }
+.is-arabic .numbers-title { font-size: clamp(40px, 4.6vw, 62px); line-height: 1.2; }
+.is-arabic .numbers-title em { font: inherit; font-style: normal; color: var(--taupe); }
+.is-arabic .number-word { font-size: max(.19em, 20px); line-height: 1.4; }
+.is-arabic .number-title { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.35; }
+.is-arabic .number-label { font-family: var(--arabic); font-size: 12px; letter-spacing: 0; }
+.is-arabic .number-desc { font-family: var(--arabic); font-size: clamp(14px, 1.1vw, 15px); line-height: 1.9; }
+.is-arabic .number-row::before { background: linear-gradient(270deg, rgba(244,239,232,.07), transparent 72%); }
+.is-arabic .number-row:hover .number-figure { transform: translateX(-8px); }
+.is-arabic .number-motif { direction: rtl; }
+.is-arabic .motif-scale i::after { transform-origin: right center; }
+.is-arabic .motif-scale i.is-half::after { right: 0; left: 50%; }
+.is-arabic .motif-dots i:nth-child(1) { right: 0; left: auto; }
+.is-arabic .motif-dots i:nth-child(2) { right: var(--dot); left: auto; }
+.is-arabic .motif-dots i:nth-child(3) { right: calc(var(--dot) * 2); left: auto; }
+.is-arabic .motif-dots i:nth-child(4) { right: calc(var(--dot) * 3); left: auto; }
+.is-arabic .motif-ticks::after { left: auto; right: 0; }
+html.has-numbers-motion .is-arabic .number-row:not(.is-live) .motif-dots { clip-path: inset(-14px -14px -14px 100%); }
+html.has-numbers-motion .is-arabic .number-row:not(.is-live) .motif-ticks::after { clip-path: inset(0 0 0 100%); }
+
+.projects-section { position: relative; overflow: hidden; padding: clamp(40px, 5vw, 72px) clamp(24px, 5vw, 76px) clamp(70px, 9vw, 130px); background: var(--projects-bg); color: var(--ink); }
 .projects-section .section-topline { color: rgba(36,27,27,.54); }
 .projects-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding: clamp(55px, 8vw, 105px) 0 65px; }
 .projects-heading h2 { margin: 0; font: 400 clamp(55px, 7vw, 94px)/.88 var(--serif); letter-spacing: -.055em; }
@@ -99,9 +235,9 @@ button { font: inherit; }
 .project-timeline { position: relative; padding: 0 0 0 72px; }
 .project-timeline::before { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 1px; background: linear-gradient(var(--plum), rgba(64,27,32,.12)); }
 .project-entry { position: relative; display: grid; grid-template-columns: 1fr; margin: 0 0 clamp(75px, 10vw, 145px); padding: 0 0 0 clamp(10px, 4vw, 56px); }
-.timeline-marker { position: absolute; left: -72px; top: 7px; width: 41px; height: 41px; border: 1px solid rgba(64,27,32,.5); border-radius: 50%; display: grid; place-items: center; background: #f1ece5; color: var(--plum); font: 400 10px var(--serif); }
+.timeline-marker { position: absolute; left: -72px; top: 7px; width: 41px; height: 41px; border: 1px solid rgba(64,27,32,.5); border-radius: 50%; display: grid; place-items: center; background: var(--projects-bg); color: var(--plum); font: 400 10px var(--serif); }
 .timeline-marker::after { content: ""; position: absolute; left: 50%; top: 100%; height: 40px; width: 1px; background: rgba(64,27,32,.25); }
-.timeline-date { position: absolute; z-index: 1; top: 48px; left: 50%; transform: translateX(-50%); width: 110px; padding: 2px 4px; background: #f1ece5; color: #8a7a70; font: 600 8px/1.3 var(--sans); letter-spacing: .12em; text-align: center; white-space: nowrap; }
+.timeline-date { position: absolute; z-index: 1; top: 48px; left: 50%; transform: translateX(-50%); width: 110px; padding: 2px 4px; background: var(--projects-bg); color: #8a7a70; font: 600 8px/1.3 var(--sans); letter-spacing: .12em; text-align: center; white-space: nowrap; }
 .project-content { max-width: 1060px; }
 .project-meta { display: flex; justify-content: space-between; padding-bottom: 13px; border-bottom: 1px solid rgba(36,27,27,.24); color: #8a7a70; font: 600 8px var(--sans); letter-spacing: .23em; }
 .project-title { margin: 25px 0 10px; font: 400 clamp(36px, 5vw, 64px)/.98 var(--serif); letter-spacing: -.04em; }
@@ -120,21 +256,70 @@ button { font: inherit; }
 .projects-loading, .projects-empty, .projects-error { padding: 45px 0; color: var(--muted); font: 400 16px/1.5 var(--serif); }
 .contact-section { position: relative; padding: clamp(40px, 5vw, 72px) clamp(24px, 8vw, 120px) 30px; background: var(--taupe); color: var(--ink); }
 .contact-section .section-topline { color: rgba(36,27,27,.56); }
-.contact-content { max-width: 1050px; margin: 0 auto; padding: clamp(65px, 8vw, 110px) 0 clamp(55px, 7vw, 90px); }
-.contact-content h2 { display: flex; flex-direction: column; align-items: flex-start; margin: 0; font: 400 clamp(76px, 12vw, 154px)/.78 var(--serif); letter-spacing: -.06em; }
-.contact-content h2 em { margin-left: .2em; color: var(--cream); font: 400 clamp(85px, 13vw, 165px)/.95 var(--script); letter-spacing: 0; }
-.contact-lead { max-width: none; margin: 22px 0 32px; color: rgba(36,27,27,.7); font: 400 18px/1.55 var(--sans); white-space: nowrap; }
-.contact-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.contact-card { min-height: 82px; display: flex; align-items: center; gap: 13px; padding: 14px 15px; border: 1px solid rgba(244,239,232,.72); border-radius: 9px; transition: background .25s ease, transform .25s ease; }
-.contact-card:hover { background: rgba(244,239,232,.22); transform: translateY(-4px); }
-.contact-icon { flex: 0 0 31px; color: var(--plum); font-size: 25px; text-align: center; }
-.linkedin-glyph { font: 700 25px/1 var(--sans); }
-.github-glyph svg { display: block; width: 25px; height: 25px; fill: currentColor; }
-.contact-card-copy { display: flex; flex-direction: column; min-width: 0; gap: 3px; }
-.contact-card-copy strong { color: var(--plum); font: 600 15px var(--serif); }
-.contact-card-copy small { color: rgba(36,27,27,.65); font: 400 11px var(--sans); overflow-wrap: anywhere; }
-.contact-arrow { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px; color: var(--plum); }
-.contact-arrow svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Contact — desktop: heading + description on one side, the three contact cards stacked on the other.
+   Tablet and mobile stack everything (responsive.css). Background stays var(--taupe). */
+.contact-content {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(65px, 8vw, 110px) 0 clamp(55px, 7vw, 90px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  grid-template-areas: "eyebrow cards" "title cards" "lead cards";
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(40px, 6vw, 96px);
+}
+.contact-content > .eyebrow { grid-area: eyebrow; }
+.contact-content > h2 { grid-area: title; }
+.contact-content > .contact-lead { grid-area: lead; }
+.contact-content > .contact-links { grid-area: cards; align-self: center; }
+.contact-content h2 { display: flex; flex-direction: column; align-items: flex-start; margin: 0; font: 400 clamp(76px, 9vw, 140px)/.8 var(--serif); letter-spacing: -.06em; }
+.contact-content h2 em { margin-left: .2em; color: var(--cream); font: 400 clamp(84px, 10vw, 150px)/.95 var(--script); letter-spacing: 0; }
+.contact-lead { max-width: 34ch; margin: 26px 0 0; padding-inline-start: 16px; border-inline-start: 1px solid rgba(64,27,32,.35); color: rgba(36,27,27,.72); font: 400 18px/1.6 var(--sans); }
+
+.contact-links { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.contact-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 88px;
+  padding-block: 18px;
+  padding-inline: 18px 20px;
+  border: 1px solid rgba(36,27,27,.2);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(244,239,232,.22), rgba(244,239,232,.06));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+  transition: border-color .35s ease, box-shadow .35s ease, transform .35s cubic-bezier(.2,.7,.2,1);
+}
+/* soft fill that sweeps in from the reading-start edge on hover / focus */
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(244,239,232,.3);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1);
+}
+.is-arabic .contact-card::before { transform-origin: right center; }
+.contact-card:hover, .contact-card:focus-visible { border-color: rgba(64,27,32,.42); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 16px 32px -14px rgba(36,27,27,.35); transform: translateY(-2px); }
+.contact-card:hover::before, .contact-card:focus-visible::before { transform: scaleX(1); }
+.contact-card:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+.contact-card:active { transform: scale(.99); }
+.contact-icon { flex: 0 0 48px; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid rgba(64,27,32,.32); border-radius: 50%; background: rgba(244,239,232,.32); color: var(--plum); font-size: 19px; line-height: 1; text-align: center; transition: background .35s ease, color .35s ease, border-color .35s ease; }
+.contact-card:hover .contact-icon, .contact-card:focus-visible .contact-icon { background: var(--plum); border-color: var(--plum); color: var(--cream); }
+.linkedin-glyph { font: 700 18px/1 var(--sans); }
+.github-glyph svg { display: block; width: 21px; height: 21px; fill: currentColor; }
+.contact-card-copy { flex: 1; display: flex; flex-direction: column; min-width: 0; gap: 4px; }
+.contact-card-copy strong { color: var(--plum); font: 600 19px/1.15 var(--serif); letter-spacing: .005em; }
+.contact-card-copy small { color: rgba(36,27,27,.68); font: 400 13px/1.4 var(--sans); overflow-wrap: anywhere; }
+.contact-arrow { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(64,27,32,.28); border-radius: 50%; color: var(--plum); transition: background .35s ease, color .35s ease, border-color .35s ease; }
+.contact-card:hover .contact-arrow, .contact-card:focus-visible .contact-arrow { background: var(--plum); border-color: var(--plum); color: var(--cream); }
+.contact-arrow svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.contact-card:hover .contact-arrow svg, .contact-card:focus-visible .contact-arrow svg { transform: translate(2px, -2px); }
 .contact-footer { display: flex; align-items: center; gap: 15px; padding-top: 22px; border-top: 1px solid rgba(36,27,27,.25); color: rgba(36,27,27,.58); font: 600 8px var(--sans); letter-spacing: .22em; }
 
 .contact-footer i { flex: 1; height: 1px; background: rgba(36,27,27,.25); }
@@ -147,30 +332,26 @@ button { font: inherit; }
 /* Arabic layout and type. */
 .is-arabic { font-family: var(--arabic); }
 .is-arabic .desktop-nav a, .is-arabic .language-toggle, .is-arabic .eyebrow, .is-arabic .section-index, .is-arabic .section-topline,
-.is-arabic .motto, .is-arabic .tracks-footer, .is-arabic .project-meta, .is-arabic .contact-footer { letter-spacing: 0; }
+.is-arabic .project-meta, .is-arabic .contact-footer { letter-spacing: 0; }
 .is-arabic .hero-kicker, .is-arabic .hero-subtitle { font-family: var(--arabic); letter-spacing: .08em; }
 .is-arabic .hero-name { direction: ltr; }
-.is-arabic .about-body, .is-arabic .tracks-description, .is-arabic .track-item p, .is-arabic .project-description, .is-arabic .contact-lead { font-family: var(--arabic); line-height: 1.9; }
-.is-arabic .section-heading, .is-arabic .tracks-title, .is-arabic .track-item h3, .is-arabic .project-title, .is-arabic .projects-heading h2, .is-arabic .contact-content h2 { font-family: var(--arabic-heading); letter-spacing: 0; }
+.is-arabic .about-body, .is-arabic .project-description, .is-arabic .contact-lead { font-family: var(--arabic); line-height: 1.9; }
+.is-arabic .section-heading, .is-arabic .project-title, .is-arabic .projects-heading h2, .is-arabic .contact-content h2 { font-family: var(--arabic-heading); letter-spacing: 0; }
 .is-arabic .section-heading em, .is-arabic .projects-heading .projects-script, .is-arabic .contact-content h2 em { font-family: var(--arabic-heading); font-style: normal; }
-.is-arabic .about-copy, .is-arabic .tracks-section, .is-arabic .projects-section, .is-arabic .contact-section { text-align: right; }
-.is-arabic .motto, .is-arabic .tracks-footer, .is-arabic .contact-footer { flex-direction: row-reverse; }
+.is-arabic .about-copy, .is-arabic .projects-section, .is-arabic .contact-section { text-align: right; }
+.is-arabic .contact-footer { flex-direction: row-reverse; }
 .is-arabic .project-timeline { padding: 0 72px 0 0; }
 .is-arabic .project-timeline::before { left: auto; right: 20px; }
 .is-arabic .timeline-marker { left: auto; right: -72px; }
 .is-arabic .project-entry-reverse .project-content { margin-left: 0; margin-right: auto; }
 .is-arabic .contact-content h2 { align-items: flex-start; }
 .is-arabic .contact-content h2 em { margin-left: 0; margin-right: .2em; }
-.is-arabic .contact-arrow { margin-left: 0; margin-right: auto; }
 
 
 /* Section-to-section motion: subtle entrance with staggered content. */
 html.has-section-motion .section-shell > .section-topline,
 html.has-section-motion .about-section > .about-copy,
 html.has-section-motion .about-section > .about-art,
-html.has-section-motion .tracks-section > .tracks-intro,
-html.has-section-motion .tracks-section > .tracks-grid,
-html.has-section-motion .tracks-section > .tracks-footer,
 html.has-section-motion .projects-section > .projects-heading,
 html.has-section-motion .projects-section > .project-timeline,
 html.has-section-motion .contact-section > .contact-content,
@@ -181,17 +362,12 @@ html.has-section-motion .contact-section > .contact-footer {
   will-change: opacity, transform;
 }
 html.has-section-motion .about-section > .about-art { transition-delay: .12s; }
-html.has-section-motion .tracks-section > .tracks-grid { transition-delay: .12s; }
-html.has-section-motion .tracks-section > .tracks-footer { transition-delay: .2s; }
 html.has-section-motion .projects-section > .project-timeline { transition-delay: .14s; }
 html.has-section-motion .contact-section > .contact-footer { transition-delay: .16s; }
 
 html.has-section-motion .section-shell.is-inview > .section-topline,
 html.has-section-motion .about-section.is-inview > .about-copy,
 html.has-section-motion .about-section.is-inview > .about-art,
-html.has-section-motion .tracks-section.is-inview > .tracks-intro,
-html.has-section-motion .tracks-section.is-inview > .tracks-grid,
-html.has-section-motion .tracks-section.is-inview > .tracks-footer,
 html.has-section-motion .projects-section.is-inview > .projects-heading,
 html.has-section-motion .projects-section.is-inview > .project-timeline,
 html.has-section-motion .contact-section.is-inview > .contact-content,
@@ -216,29 +392,6 @@ html.has-section-motion .contact-section.is-inview > .contact-footer {
   font-size: clamp(42px, 4.6vw, 62px);
 }
 
-.is-arabic .tracks-title {
-  font-size: clamp(32px, 4.2vw, 54px);
-}
-
-.is-arabic .tracks-number {
-  font-size: clamp(68px, 8.2vw, 112px);
-}
-
-.is-arabic .tracks-description {
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.is-arabic .track-item h3 {
-  font-size: clamp(22px, 2.15vw, 28px);
-  line-height: 1.25;
-}
-
-.is-arabic .track-item p {
-  font-size: 12px;
-  line-height: 1.7;
-}
-
 .is-arabic .projects-heading h2 {
   font-size: clamp(52px, 5.4vw, 70px);
   line-height: 1.02;
@@ -254,58 +407,11 @@ html.has-section-motion .contact-section.is-inview > .contact-footer {
   line-height: .95;
 }
 
-.is-arabic .contact-content h2 em {
-  font-size: clamp(68px, 7.8vw, 104px);
-  line-height: 1.05;
-}
-
-/* Subtle entrance for the Tracks counter; the value itself is animated in JS. */
-.tracks-number {
-  display: inline-block;
-  font-variant-numeric: tabular-nums;
-}
-
-.tracks-number.is-counting {
-  animation: tracks-counter-arrive .65s cubic-bezier(.2,.7,.2,1) both;
-}
-
-@keyframes tracks-counter-arrive {
-  from { opacity: .35; transform: translateY(12px) scale(.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 
 /* Arabic editorial refinements — requested */
 .is-arabic .section-heading {
   font-size: clamp(38px, 3.8vw, 50px);
   line-height: 1.12;
-}
-
-.is-arabic .tracks-title {
-  gap: 14px;
-  font-size: clamp(34px, 3.7vw, 46px);
-  line-height: 1.12;
-}
-
-.is-arabic .tracks-number {
-  font-size: clamp(64px, 7vw, 88px);
-  line-height: .95;
-}
-
-.is-arabic .tracks-description {
-  max-width: 330px;
-  font-size: 13px;
-  line-height: 1.85;
-}
-
-.is-arabic .track-item h3 {
-  font-size: clamp(20px, 1.8vw, 25px);
-  line-height: 1.35;
-}
-
-.is-arabic .track-item p {
-  font-size: 12px;
-  line-height: 1.8;
 }
 
 /* Projects: keep the two Arabic title parts on one RTL line. */
@@ -361,18 +467,20 @@ html.has-section-motion .contact-section.is-inview > .contact-footer {
   white-space: nowrap;
 }
 
+/* «معًا» in Ruq'ah: same font-size as «لنتواصل» (inherited from the h2), contrast comes from the typeface. */
 .is-arabic .contact-content h2 em {
   color: var(--cream);
+  font-family: "Aref Ruqaa", var(--arabic-heading);
+  font-weight: 700;
+  font-size: 1em;
 }
 
 /* A restrained editorial detail for Arabic sections: fine accent strokes. */
-.is-arabic .tracks-title,
 .is-arabic .projects-heading > div,
 .is-arabic .contact-content h2 {
   position: relative;
 }
 
-.is-arabic .tracks-title::after,
 .is-arabic .projects-heading > div::after,
 .is-arabic .contact-content h2::after {
   content: "";
@@ -397,29 +505,6 @@ html.has-section-motion .contact-section.is-inview > .contact-footer {
   display: none;
 }
 
-.is-arabic .tracks-grid {
-  border-top-color: rgba(64,27,32,.34);
-}
-
-.is-arabic .track-item {
-  position: relative;
-  transition: padding-inline .3s ease, background-color .3s ease;
-}
-
-.is-arabic .track-item:hover {
-  padding-inline: 10px;
-  background: rgba(244,239,232,.12);
-}
-
-.is-arabic .contact-card {
-  transition: transform .28s ease, background-color .28s ease, border-color .28s ease;
-}
-
-.is-arabic .contact-card:hover {
-  border-color: rgba(64,27,32,.5);
-  background: rgba(244,239,232,.2);
-  transform: translateY(-3px);
-}
 
 
 /* Arabic About title typography — title only */
@@ -430,3 +515,643 @@ html.has-section-motion .contact-section.is-inview > .contact-footer {
   line-height: inherit;
   letter-spacing: inherit;
 }
+
+
+/* ------------------------------------------------------------------
+   Hero — Arabic name (طيف العصيمي) in Amiri.
+   English name styling is untouched.
+------------------------------------------------------------------- */
+.is-arabic .hero-name-script {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font: 400 clamp(48px, 9vw, 124px)/1.4 "Amiri", var(--arabic-heading);
+  letter-spacing: 0;
+}
+
+/* Desktop only: a slightly smaller name, and one shared, slightly larger size
+   for "ملف أعمال" and "حياكم الله!". Mobile hero sizes are unchanged. */
+@media (min-width: 901px) {
+  .is-arabic .hero-name-script { font-size: clamp(60px, 7.4vw, 106px); }
+  .is-arabic .hero-kicker, .is-arabic .hero-subtitle { font-size: 20px; }
+}
+
+
+/* ------------------------------------------------------------------
+   About — Arabic heading spacing and the highlighted closing statement.
+------------------------------------------------------------------- */
+.about-copy .section-heading { margin-top: clamp(26px, 3vw, 40px); }
+
+.about-body .about-statement {
+  position: relative;
+  overflow: hidden;
+  margin: 22px 0 4px;
+  padding: 16px 20px;
+  padding-inline-start: 24px;
+  color: var(--cream);
+  font: italic 400 clamp(17px, 1.35vw, 20px)/1.6 var(--serif);
+  background: linear-gradient(90deg, rgba(244,239,232,.09), rgba(244,239,232,.015) 85%);
+}
+/* accent rule on the reading-start edge */
+.about-statement::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--cream), var(--taupe));
+  transform-origin: top center;
+}
+/* soft light that passes over the statement once; the text stays fully legible */
+.about-statement::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 32%, rgba(255,250,243,.16) 50%, transparent 68%);
+  transform: translateX(-110%);
+}
+.is-arabic .about-body .about-statement {
+  white-space: pre-line;
+  font: 500 clamp(16px, 1.25vw, 18px)/1.95 var(--arabic-heading);
+  background: linear-gradient(270deg, rgba(244,239,232,.09), rgba(244,239,232,.015) 85%);
+}
+.is-arabic .about-statement::after {
+  background: linear-gradient(-105deg, transparent 32%, rgba(255,250,243,.16) 50%, transparent 68%);
+  transform: translateX(110%);
+}
+
+/* Plays once, when the statement scrolls into view (main.js adds .is-visible to .reveal). */
+@media (prefers-reduced-motion: no-preference) {
+  .about-statement.is-visible::before { animation: statement-rule 1.2s cubic-bezier(.2,.7,.2,1) .35s both; }
+  .about-statement.is-visible::after { animation: statement-sheen 2.8s cubic-bezier(.45,.05,.35,1) 1.1s both; }
+  .is-arabic .about-statement.is-visible::after { animation-name: statement-sheen-rtl; }
+}
+@keyframes statement-rule { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes statement-sheen { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+@keyframes statement-sheen-rtl { from { transform: translateX(110%); } to { transform: translateX(-110%); } }
+
+
+/* ------------------------------------------------------------------
+   Projects — interactive timeline (Bayyen, DST Photobooth, Asir360,
+   PlanetsTalk). Reuses the existing .project-timeline line, markers,
+   .project-meta, .project-title and .project-description styles.
+   Every new rule is scoped to .timeline-*, .project-* or .media-*.
+------------------------------------------------------------------- */
+@supports (overflow: clip) {
+  .projects-section { overflow: clip; } /* same visual clipping as before, but lets the navigator stick */
+}
+
+/* Project navigator */
+.timeline-nav {
+  position: sticky;
+  z-index: 6;
+  top: 72px;
+  display: flex;
+  gap: 10px;
+  margin: 0 0 clamp(44px, 6vw, 80px);
+  padding: 12px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: rgba(239, 230, 216, .9); /* --projects-bg at 90% */
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(36,27,27,.12);
+}
+.timeline-nav::-webkit-scrollbar { display: none; }
+.timeline-nav-item {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 40px;
+  padding: 11px 18px;
+  border: 1px solid rgba(64,27,32,.28);
+  border-radius: 30px;
+  color: var(--plum);
+  white-space: nowrap;
+  transition: background .3s ease, color .3s ease, border-color .3s ease, transform .25s ease;
+}
+.timeline-nav-item:hover { border-color: var(--plum); transform: translateY(-2px); }
+.timeline-nav-item:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+.timeline-nav-item.is-active { background: var(--plum); border-color: var(--plum); color: var(--cream); }
+.timeline-nav-year { font: 600 9px/1 var(--sans); letter-spacing: .2em; opacity: .7; }
+.timeline-nav-name { font: 400 15px/1 var(--serif); letter-spacing: -.01em; }
+
+/* Timeline line progress + active marker */
+.timeline-progress {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  width: 2px;
+  height: calc(var(--timeline-progress, 0) * 100%);
+  margin-left: -.5px;
+  background: var(--plum);
+  border-radius: 2px;
+  pointer-events: none;
+  transition: height .25s linear;
+}
+.timeline-entry .timeline-marker { z-index: 1; transition: background .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease, transform .4s ease; }
+.timeline-entry.is-active .timeline-marker {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: var(--cream);
+  box-shadow: 0 0 0 6px rgba(64,27,32,.1);
+  transform: scale(1.06);
+}
+.timeline-entry .timeline-date { font-size: 9px; color: var(--plum); transition: color .4s ease; }
+
+/* Entry layout */
+.timeline-entry { padding: 0; padding-inline-start: clamp(10px, 4vw, 56px); }
+.timeline-entry:last-child { margin-bottom: 0; }
+.timeline-content { max-width: 1060px; }
+.timeline-entry .project-meta { align-items: center; gap: 16px; }
+.timeline-entry .project-meta time { font: 400 13px/1 var(--serif); letter-spacing: .12em; color: var(--plum); }
+.timeline-entry .project-title { max-width: 900px; margin: 25px 0 18px; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.02; }
+.timeline-entry .project-description { max-width: 720px; margin: 0 0 14px; }
+.timeline-entry .project-description:last-of-type { margin-bottom: 0; }
+
+/* Category / event / fields */
+.project-facts { display: flex; flex-wrap: wrap; gap: 14px clamp(22px, 3vw, 44px); margin: 0 0 24px; }
+.project-facts div { min-width: 0; padding-inline-start: 14px; border-inline-start: 1px solid rgba(64,27,32,.35); }
+.project-facts dt { margin: 0 0 6px; font: 600 9px/1.4 var(--sans); letter-spacing: .2em; color: #8a7a70; }
+.project-facts dd { margin: 0; font: 400 17px/1.4 var(--serif); color: var(--ink); }
+
+/* Technical details + achievement */
+.project-details { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: start; margin: 30px 0 0; }
+.project-details-block:only-child { grid-column: 1 / -1; max-width: 760px; }
+.project-subhead { margin: 0 0 14px; font: 600 9px/1.4 var(--sans); letter-spacing: .22em; color: #8a7a70; }
+.project-points { margin: 0; padding: 0; list-style: none; }
+.project-points li { position: relative; margin: 0 0 11px; padding-inline-start: 26px; color: #5f5550; font: 400 15px/1.6 var(--sans); }
+.project-points li::before { content: ""; position: absolute; inset-inline-start: 0; top: .8em; width: 14px; height: 1px; background: var(--plum); }
+.project-highlight { position: relative; padding: 20px 22px; background: rgba(64,27,32,.05); border-inline-start: 2px solid var(--plum); }
+.project-highlight p { margin: 0; color: var(--plum); font: 400 18px/1.45 var(--serif); }
+
+/* Live project button */
+.project-live-button { margin-top: 28px; background: var(--plum); color: var(--cream); font-size: 11px; box-shadow: 0 10px 26px rgba(64,27,32,.18); }
+.project-live-button:hover { background: var(--plum-deep); box-shadow: 0 14px 30px rgba(64,27,32,.26); }
+.project-live-button:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+
+/* Media — every image keeps its full frame and natural proportions. */
+.project-media { margin-top: clamp(30px, 4vw, 46px); }
+/* Transform is built from custom properties so hover lift, pointer tilt (projects.js) and
+   touch press can combine without overriding one another. */
+.media-frame {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  background: #e4ddd4;
+  border: 1px solid rgba(36,27,27,.08);
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px)) scale(var(--press, 1));
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease;
+}
+.media-frame:hover { --lift: -4px; box-shadow: 0 18px 40px rgba(36,27,27,.12); }
+.media-frame:not(.is-cutout) { overflow: hidden; }
+/* a soft light that follows the pointer across photos (not on the transparent cut-outs) */
+.media-frame:not(.is-cutout)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255,255,255,.2), transparent 55%);
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.media-frame:not(.is-cutout):hover::after { opacity: 1; }
+@media (hover: none) {
+  .media-frame:active { --press: .985; }
+}
+.media-frame img { display: block; width: 100%; height: auto; max-width: 100%; object-fit: contain; }
+
+/* Landscape + portrait side by side at one shared height:
+   each frame grows in proportion to its own aspect ratio, so nothing is cropped. */
+.project-media-pair { display: flex; align-items: flex-start; gap: clamp(12px, 2vw, 22px); }
+.project-media-pair .media-frame { flex: var(--ratio) 1 0%; }
+
+.project-media-single { max-width: 900px; }
+
+/* Asir360 — circular logo on its own panel beside the full phone screen */
+.project-media-asir { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 290px); gap: clamp(12px, 2vw, 22px); align-items: stretch; max-width: 900px; }
+.media-logo-panel { display: grid; place-items: center; padding: clamp(24px, 4vw, 56px); background: radial-gradient(circle at 50% 45%, #f7f3ee, #e4ddd4 72%); }
+.media-logo-panel img { width: min(100%, 340px); aspect-ratio: 1 / 1; border-radius: 50%; box-shadow: 0 16px 40px rgba(36,27,27,.12); }
+.media-phone { align-self: start; }
+
+/* Cut-out images (transparent PNG/JPG-derived assets): shown directly on the section background.
+   Listed after the generic .media-frame rules so these overrides win. */
+.media-frame.is-cutout { background: none; border-color: transparent; box-shadow: none; }
+.media-frame.is-cutout:hover { box-shadow: none; }
+.media-logo-panel.is-cutout img { box-shadow: none; }
+
+/* Timeline — Arabic */
+.is-arabic .timeline-progress { left: auto; right: 20px; margin-left: 0; margin-right: -.5px; }
+.is-arabic .timeline-nav-year { letter-spacing: .08em; }
+.is-arabic .timeline-nav-name { font-family: var(--arabic-heading); font-size: 14px; }
+.is-arabic .timeline-entry .project-title { font-size: clamp(28px, 3.3vw, 44px); line-height: 1.35; }
+.is-arabic .project-facts dt, .is-arabic .project-subhead { font-family: var(--arabic); font-size: 12px; letter-spacing: 0; }
+.is-arabic .project-facts dd, .is-arabic .project-highlight p { font-family: var(--arabic-heading); font-size: 16px; line-height: 1.7; }
+.is-arabic .project-points li { font-family: var(--arabic); line-height: 1.9; }
+.is-arabic .project-points li::before { top: .95em; }
+.is-arabic .project-live-button { font-family: var(--arabic); font-size: 14px; letter-spacing: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-progress, .timeline-entry .timeline-marker, .media-frame, .timeline-nav-item { transition: none; }
+  .media-frame:hover, .timeline-nav-item:hover, .timeline-entry.is-active .timeline-marker { transform: none; }
+}
+
+
+/* ------------------------------------------------------------------
+   "My Signature" intro (≈4s). Hidden unless base.html adds html.has-intro.
+   Navy #0a1525 is the dark tone of the hero's space imagery, so the light opens
+   straight onto the hero. Gold #d6b77a is used by this intro only.
+   Timeline: spark .3s → star .8s → rises 1.0–1.7s → name 1.4–2.55s →
+             flourish 1.95–2.7s → name fades 3.0s → light opens 3.1–4.0s.
+------------------------------------------------------------------- */
+@property --intro-hole { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+.intro { display: none; }
+html.has-intro .intro {
+  --intro-navy: #0a1525;
+  --intro-gold: #d6b77a;
+  --intro-name-size: clamp(18px, 5.4vw, 54px);
+  --intro-star-size: clamp(36px, 7vmin, 84px);
+  --intro-lift: calc(var(--intro-name-size) * 1.2 + var(--intro-star-size) * .55);
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: block;
+  overflow: hidden;
+  animation: intro-done .45s ease 3.65s both;
+}
+html.intro-lock, html.intro-lock body { overflow: hidden; }
+
+/* The hero's own entrance waits for the light; nothing else about the hero changes. */
+html.has-intro .hero-content { animation-delay: 3.3s; }
+
+/* Navy veil: fades by default; opens as a circle of light where @property is supported (intro.js adds .intro-iris). */
+.intro-veil { position: absolute; inset: 0; background: var(--intro-navy); animation: intro-veil-fade .9s ease 3.15s forwards; }
+html.intro-iris .intro-veil {
+  -webkit-mask-image: radial-gradient(circle at 50% calc(50% - var(--intro-lift)), transparent calc(var(--intro-hole) - 10vmax), #000 var(--intro-hole));
+  mask-image: radial-gradient(circle at 50% calc(50% - var(--intro-lift)), transparent calc(var(--intro-hole) - 10vmax), #000 var(--intro-hole));
+  animation: intro-iris .9s cubic-bezier(.55,.05,.25,1) 3.1s both;
+}
+
+/* Spark → star */
+.intro-star { position: absolute; left: 50%; top: 50%; width: 0; height: 0; animation: intro-rise .7s cubic-bezier(.45,0,.25,1) 1s both; }
+.intro-star > span { position: absolute; left: 0; top: 0; }
+.intro-core {
+  width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 0 6px 1px var(--intro-gold), 0 0 18px 4px rgba(214,183,122,.45);
+  animation: intro-spark .7s cubic-bezier(.2,.7,.2,1) .3s both, intro-burst .6s ease-in 3.1s forwards;
+}
+.intro-halo {
+  --halo: clamp(140px, 24vmin, 280px);
+  width: var(--halo); height: var(--halo); margin: calc(var(--halo) / -2) 0 0 calc(var(--halo) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244,239,232,.5) 0, rgba(214,183,122,.3) 16%, rgba(214,183,122,.08) 42%, transparent 68%);
+  animation: intro-glow 1.1s ease-out .75s both, intro-burst .6s ease-in 3.1s forwards;
+}
+.intro-rays {
+  width: var(--intro-star-size); height: var(--intro-star-size);
+  margin: calc(var(--intro-star-size) / -2) 0 0 calc(var(--intro-star-size) / -2);
+  animation: intro-rays .75s cubic-bezier(.2,.7,.2,1) .8s both, intro-burst .6s ease-in 3.1s forwards;
+}
+.intro-rays i {
+  position: absolute; left: 0; top: 50%;
+  width: 100%; height: 2px; margin-top: -1px;
+  background: linear-gradient(90deg, transparent, var(--intro-gold) 32%, var(--cream) 50%, var(--intro-gold) 68%, transparent);
+}
+.intro-rays i:nth-child(2) { transform: rotate(90deg); }
+.intro-rays i:nth-child(3), .intro-rays i:nth-child(4) { left: 22%; width: 56%; height: 1px; margin-top: -.5px; opacity: .65; }
+.intro-rays i:nth-child(3) { transform: rotate(45deg); }
+.intro-rays i:nth-child(4) { transform: rotate(-45deg); }
+
+/* Signature */
+.intro-signature {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--intro-name-size);
+  animation: intro-sign-out .4s ease 3s forwards;
+}
+.intro-name {
+  display: flex;
+  margin: 0;
+  padding-left: .28em; /* balances the trailing letter-spacing so the name sits truly centred */
+  font: 400 1em/1 var(--serif);
+  letter-spacing: .28em;
+  white-space: nowrap;
+  filter: drop-shadow(0 0 12px rgba(214,183,122,.3));
+}
+.intro-name span {
+  display: inline-block;
+  color: var(--intro-gold);
+  background: linear-gradient(180deg, var(--cream), var(--intro-gold) 78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: intro-write .55s cubic-bezier(.2,.7,.2,1) calc(1.4s + var(--i) * 50ms) both;
+}
+.intro-name .intro-space { width: .4em; }
+.intro-flourish { position: absolute; left: 10%; top: calc(100% + .3em); width: 80%; height: .45em; overflow: visible; }
+.intro-flourish path {
+  fill: none;
+  stroke: var(--intro-gold);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: intro-draw .75s cubic-bezier(.45,0,.2,1) 1.95s both;
+}
+
+/* Expanding ring of light that leads the reveal */
+.intro-ring {
+  position: absolute; left: 50%; top: calc(50% - var(--intro-lift));
+  width: 40vmax; height: 40vmax; margin: -20vmax 0 0 -20vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 80%, rgba(214,183,122,.5) 90%, rgba(244,239,232,.45) 92.5%, rgba(214,183,122,.16) 96%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: intro-ring .9s cubic-bezier(.55,.05,.25,1) 3.1s both;
+}
+
+/* Escape key fade-out (intro.js) */
+html.has-intro .intro.is-skipping { animation: intro-skip-out .55s ease both; } /* own name, so it starts fresh instead of retiming intro-done */
+
+@keyframes intro-spark { from { opacity: 0; transform: scale(.2); } 60% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
+@keyframes intro-glow { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes intro-rays { from { opacity: 0; transform: scale(0) rotate(-35deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes intro-rise { from { transform: translateY(0); } to { transform: translateY(calc(-1 * var(--intro-lift))); } }
+@keyframes intro-burst { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+@keyframes intro-write {
+  from { opacity: 0; clip-path: inset(-30% 100% -30% 0); transform: translateY(.1em); filter: blur(3px); }
+  55% { opacity: 1; }
+  to { opacity: 1; clip-path: inset(-30% -20% -30% 0); transform: none; filter: blur(0); }
+}
+@keyframes intro-draw { 0% { opacity: 0; stroke-dashoffset: 1; } 1% { opacity: .75; } 100% { opacity: .75; stroke-dashoffset: 0; } }
+@keyframes intro-sign-out { to { opacity: 0; } }
+@keyframes intro-iris { from { --intro-hole: 0px; } to { --intro-hole: 160vmax; } }
+@keyframes intro-veil-fade { to { opacity: 0; } }
+@keyframes intro-ring { 0% { opacity: 0; transform: scale(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: scale(8.4); } }
+@keyframes intro-done { from { opacity: 1; } to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@keyframes intro-skip-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-intro .intro { display: none; }
+  html.has-intro .hero-content { animation-delay: 0s; }
+}
+
+
+/* ------------------------------------------------------------------
+   Website-wide motion (restrained, one language throughout):
+   • section rules draw in from their start edge when a section enters view
+   • the header monogram settles in once the intro has cleared
+   All initial states live under html.has-section-motion, which main.js adds only
+   when motion is allowed, so content is never hidden without JavaScript or with reduced motion.
+------------------------------------------------------------------- */
+html.has-section-motion .section-shell > .section-topline > i {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.3s cubic-bezier(.2,.7,.2,1) .25s;
+}
+html.has-section-motion .section-shell.is-inview > .section-topline > i { transform: scaleX(1); }
+.is-arabic .section-topline > i { transform-origin: right center; }
+
+/* Header monogram: settles in, then every 7s a soft halo breathes around it while a band of
+   light crosses the embossed letters. Same on every screen size; hover/focus/tap add a gentle turn. */
+.brand-mark { animation: brand-in 1.2s cubic-bezier(.2,.7,.2,1) .2s both, brand-halo 7s ease-in-out 1.6s infinite; }
+html.has-intro .brand-mark { animation-delay: 3.4s, 4.8s; }
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.6) 50%, transparent 65%);
+  transform: translateX(-130%);
+  animation: brand-sheen 7s ease-in-out 1.6s infinite;
+}
+html.has-intro .brand-mark::after { animation-delay: 4.8s; }
+@keyframes brand-in {
+  from { opacity: 0; transform: translateY(-6px) scale(.92); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes brand-halo {
+  0%, 62%, 100% { box-shadow: 0 0 0 0 rgba(244,239,232,0); }
+  80% { box-shadow: 0 0 0 5px rgba(244,239,232,.16); }
+}
+@keyframes brand-sheen {
+  0%, 62% { transform: translateX(-130%); }
+  86%, 100% { transform: translateX(130%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark, .brand-mark::after { animation: none; }
+  .brand-mark::after { display: none; }
+  html.has-section-motion .section-shell > .section-topline > i { transform: none; transition: none; }
+}
+
+
+/* ------------------------------------------------------------------
+   Website-wide motion.
+   Every entrance is a CSS animation with backwards fill: content is fully visible
+   by default, and the animation only supplies its starting pose during its delay.
+   If an animation never runs, the content simply stays in place. Gated on the
+   classes main.js adds only when motion is allowed (has-section-motion,
+   has-numbers-motion) and on html.has-intro for the hero.
+------------------------------------------------------------------- */
+@keyframes rise-in { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes focus-in { from { opacity: 0; transform: scale(1.04); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Hero — kicker, name and subtitle arrive one after another once the intro has cleared. */
+html.has-intro .hero-kicker { animation: fade-in 1.2s ease 3.35s backwards; }
+html.has-intro .hero-name { animation: rise-in 1.3s cubic-bezier(.2,.7,.2,1) 3.5s backwards; }
+html.has-intro .hero-subtitle { animation: rise-in 1.2s cubic-bezier(.2,.7,.2,1) 3.7s backwards; }
+
+/* About — section label, heading, paragraphs and actions step in. */
+html.has-section-motion .about-copy.is-visible .section-index { animation: fade-in 1s ease .05s backwards; }
+html.has-section-motion .about-copy.is-visible .section-heading { animation: rise-in 1.1s cubic-bezier(.2,.7,.2,1) .12s backwards; }
+html.has-section-motion .about-copy.is-visible .about-body > p { animation: rise-in 1s cubic-bezier(.2,.7,.2,1) .26s backwards; }
+html.has-section-motion .about-copy.is-visible .about-body > p:nth-child(2) { animation-delay: .4s; }
+html.has-section-motion .about-copy.is-visible .about-body > p:nth-child(3) { animation-delay: .54s; }
+html.has-section-motion .about-copy.is-visible .about-actions { animation: rise-in 1s cubic-bezier(.2,.7,.2,1) .66s backwards; }
+
+/* Numbers — each row's label and copy settle in as the figure counts up. */
+html.has-numbers-motion .number-row.is-live .number-copy { animation: rise-in 1.05s cubic-bezier(.2,.7,.2,1) .22s backwards; }
+
+/* Projects — each entry: meta, title, text and details rise in, then the images come into focus
+   (soft blur and a slight scale settling to sharp). */
+html.has-section-motion .timeline-entry.is-visible .project-meta { animation: fade-in 1s ease .05s backwards; }
+html.has-section-motion .timeline-entry.is-visible .project-title { animation: rise-in 1.1s cubic-bezier(.2,.7,.2,1) .12s backwards; }
+html.has-section-motion .timeline-entry.is-visible .project-description { animation: rise-in 1.1s cubic-bezier(.2,.7,.2,1) .24s backwards; }
+html.has-section-motion .timeline-entry.is-visible .project-facts,
+html.has-section-motion .timeline-entry.is-visible .project-details { animation: rise-in 1.1s cubic-bezier(.2,.7,.2,1) .32s backwards; }
+html.has-section-motion .timeline-entry.is-visible .media-frame { animation: focus-in 1.3s cubic-bezier(.2,.7,.2,1) .42s backwards; }
+html.has-section-motion .timeline-entry.is-visible .media-frame + .media-frame { animation-delay: .6s; }
+
+/* Contact — the three cards rise in one after another. */
+html.has-section-motion .contact-section.is-inview .contact-card { animation: rise-in 1s cubic-bezier(.2,.7,.2,1) backwards; }
+html.has-section-motion .contact-section.is-inview .contact-card:nth-child(2) { animation-delay: .14s; }
+html.has-section-motion .contact-section.is-inview .contact-card:nth-child(3) { animation-delay: .28s; }
+
+/* Hover — small, consistent responses on links, buttons and media. */
+.button-icon { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.pill-button:hover .button-icon { transform: translateY(3px); }
+.pill-outline:hover .button-dot { box-shadow: 0 0 0 5px rgba(244,239,232,.16); }
+.button-dot { transition: box-shadow .35s ease; }
+.media-frame:not(.is-cutout) img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.media-frame:not(.is-cutout):hover img { transform: scale(1.03); }
+
+
+/* ------------------------------------------------------------------
+   Experience — editorial two-column card: a credential plate (Misk and
+   Tuwaiq logos + duration track) beside the role, programme and details.
+   Background is exactly #A79B8F.
+------------------------------------------------------------------- */
+.experience-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(40px, 5vw, 72px) clamp(24px, 5vw, 76px) clamp(70px, 9vw, 120px);
+  background: #A79B8F;
+  color: var(--ink);
+}
+.experience-section .section-topline { color: rgba(36,27,27,.58); }
+.experience-heading { padding: clamp(50px, 7vw, 90px) 0 clamp(30px, 4vw, 48px); }
+.experience-title { margin: 0; font: 400 clamp(55px, 7vw, 94px)/.9 var(--serif); letter-spacing: -.055em; color: var(--ink); }
+.is-arabic .experience-title { font: 400 clamp(38px, 4.2vw, 54px)/1.25 var(--arabic-heading); letter-spacing: 0; }
+
+/* Layout: a full-width logo plate on top; below it the role, programme and timeline
+   beside the experience details. */
+.experience-card {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-areas: "logos logos" "summary points";
+  column-gap: clamp(32px, 5vw, 80px);
+  row-gap: clamp(36px, 4.5vw, 60px);
+}
+
+/* Logo plate — Misk | Tuwaiq side by side, divided by a fine vertical rule */
+.experience-logos {
+  grid-area: logos;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 5vw, 76px);
+  padding: clamp(30px, 4vw, 52px) clamp(24px, 4vw, 60px);
+  border-radius: 26px;
+  background: linear-gradient(150deg, rgba(36,27,27,.17), rgba(36,27,27,.07));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.22);
+}
+/* soft light that drifts across the plate on hover */
+.experience-logos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(60% 120% at var(--glow-x, 50%) 0%, rgba(255,255,255,.16), transparent 70%);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.experience-logos:hover::before { opacity: 1; }
+.experience-logo { flex: 0 1 auto; min-width: 0; margin: 0; transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .5s ease; }
+.experience-logo img { display: block; max-width: 100%; height: auto; }
+.experience-logo.is-misk img { width: clamp(150px, 16vw, 230px); }
+.experience-logo.is-tuwaiq img { width: clamp(210px, 23vw, 330px); }
+.experience-logo:hover { transform: translateY(-3px); filter: drop-shadow(0 10px 18px rgba(36,27,27,.28)); }
+.experience-logos-divider { flex: 0 0 1px; align-self: stretch; min-height: 56px; background: linear-gradient(transparent, rgba(255,255,255,.7) 20%, rgba(255,255,255,.7) 80%, transparent); }
+
+/* Summary column: role, programme and the July → October timeline */
+.experience-summary { grid-area: summary; align-self: start; }
+.experience-duration { margin-top: clamp(28px, 3.5vw, 40px); padding-top: 22px; border-top: 1px solid rgba(36,27,27,.22); }
+.experience-label { display: block; font: 600 9px/1.4 var(--sans); letter-spacing: .22em; color: rgba(36,27,27,.62); }
+.is-arabic .experience-label { font-family: var(--arabic); font-size: 12px; letter-spacing: 0; }
+.experience-track { display: flex; align-items: center; gap: 16px; margin: 14px 0 0; font: 400 clamp(17px, 1.5vw, 21px)/1.2 var(--serif); color: var(--ink); }
+.is-arabic .experience-track { font-family: var(--arabic-heading); font-size: clamp(15px, 1.3vw, 18px); }
+.experience-track > span { flex: 0 0 auto; white-space: nowrap; }
+/* Rail: base line, four month ticks (Jul · Aug · Sep · Oct), a plum fill and the travelling marker. */
+.experience-rail { position: relative; flex: 1; min-width: 72px; height: 16px; }
+.experience-rail::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 1px; background: rgba(36,27,27,.28); }
+.experience-rail::after {
+  content: "";
+  position: absolute;
+  inset: 4px 0;
+  background: linear-gradient(90deg, rgba(36,27,27,.45) 0 1px, transparent 1px) 0 0 / calc((100% - 1px) / 3) 100% repeat-x;
+}
+.experience-rail-fill { position: absolute; inset-inline: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--plum); transform-origin: left center; }
+.is-arabic .experience-rail-fill { transform-origin: right center; }
+.experience-rail-dot {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  inset-inline-start: 100%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  margin-inline-start: -6px;
+  border-radius: 50%;
+  background: var(--plum);
+  box-shadow: 0 0 0 4px rgba(64,27,32,.16);
+  transition: box-shadow .4s ease, transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.experience-track:hover .experience-rail-dot { transform: scale(1.18); box-shadow: 0 0 0 7px rgba(64,27,32,.12), 0 0 18px rgba(64,27,32,.25); }
+.experience-track-end { transition: color .4s ease; }
+.experience-track:hover .experience-track-end { color: var(--plum); }
+
+/* Role, programme and details */
+.experience-points { grid-area: points; }
+.experience-role { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font: 600 10px/1.4 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--plum); }
+.experience-role::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--plum); }
+.is-arabic .experience-role { font-family: var(--arabic); font-size: 13px; letter-spacing: 0; }
+.experience-org { margin: 0; font: 400 clamp(28px, 3vw, 42px)/1.12 var(--serif); letter-spacing: -.02em; color: var(--ink); }
+.is-arabic .experience-org { font: 400 clamp(22px, 2.2vw, 30px)/1.5 var(--arabic-heading); letter-spacing: 0; }
+.experience-points { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(36,27,27,.2); }
+.experience-points li {
+  position: relative;
+  padding-block: 16px;
+  padding-inline: 36px 12px;
+  border-bottom: 1px solid rgba(36,27,27,.2);
+  color: rgba(36,27,27,.8);
+  font: 400 15.5px/1.65 var(--sans);
+  transition: background .35s ease, color .35s ease;
+}
+.experience-points li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 10px;
+  top: calc(16px + .8em);
+  width: 14px;
+  height: 1px;
+  background: var(--plum);
+  transition: width .35s cubic-bezier(.2,.7,.2,1);
+}
+.experience-points li:hover { background: rgba(244,239,232,.16); color: var(--ink); }
+.experience-points li:hover::before { width: 20px; }
+.is-arabic .experience-points li { font-family: var(--arabic); font-size: 15px; line-height: 1.9; }
+.is-arabic .experience-points li::before { top: calc(16px + .95em); }
+
+/* Entrance — same backwards-fill approach as the rest of the site (content stays visible if it never runs). */
+/* Logos: soft fade + gentle lift + blur settling to sharp; the divider grows from the centre. */
+html.has-section-motion .experience-card.is-visible .experience-logo { animation: logo-reveal 1.2s cubic-bezier(.2,.7,.2,1) .15s backwards; }
+html.has-section-motion .experience-card.is-visible .experience-logo.is-tuwaiq { animation-delay: .35s; }
+html.has-section-motion .experience-card.is-visible .experience-logos-divider { animation: divider-grow 1s cubic-bezier(.2,.7,.2,1) .25s backwards; }
+/* Timeline: the marker travels July → October while the plum fill follows it; October lights up on arrival.
+   Fill and marker share duration and easing so they stay in step (logical properties keep RTL correct). */
+html.has-section-motion .experience-card.is-visible .experience-rail-fill { animation: rail-fill 2.8s cubic-bezier(.65,0,.35,1) .6s backwards; }
+html.has-section-motion .experience-card.is-visible .experience-rail-dot { animation: rail-travel 2.8s cubic-bezier(.65,0,.35,1) .6s backwards; }
+html.has-section-motion .experience-card.is-visible .experience-track-end { animation: rail-arrive .8s ease 3.2s backwards; }
+html.has-section-motion .experience-card.is-visible .experience-role,
+html.has-section-motion .experience-card.is-visible .experience-org { animation: rise-in 1.05s cubic-bezier(.2,.7,.2,1) .2s backwards; }
+html.has-section-motion .experience-card.is-visible .experience-points li { animation: rise-in 1s cubic-bezier(.2,.7,.2,1) .35s backwards; }
+html.has-section-motion .experience-card.is-visible .experience-points li:nth-child(2) { animation-delay: .45s; }
+html.has-section-motion .experience-card.is-visible .experience-points li:nth-child(3) { animation-delay: .55s; }
+html.has-section-motion .experience-card.is-visible .experience-points li:nth-child(4) { animation-delay: .65s; }
+html.has-section-motion .experience-card.is-visible .experience-points li:nth-child(5) { animation-delay: .75s; }
+@keyframes logo-reveal { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes divider-grow { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes rail-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rail-travel { from { inset-inline-start: 0%; } to { inset-inline-start: 100%; } }
+@keyframes rail-arrive { from { opacity: .4; } to { opacity: 1; } }

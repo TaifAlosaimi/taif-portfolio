@@ -7,14 +7,23 @@
   <meta name="theme-color" content="#211015">
   <meta name="description" content="Taif Alosaimi — Software Engineer and Full Stack Developer.">
   <title>Taif Alosaimi — Portfolio</title>
+  <script>
+    /* "My Signature" intro: decided before first paint so the site never flashes first.
+       Plays on every full page load (including refresh); skipped only for reduced motion. */
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      document.documentElement.classList.add("has-intro");
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Great+Vibes&family=Luxurious+Script&family=Source+Sans+Pro:wght@400;600;700&family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&family=Luxurious+Script&family=Source+Sans+Pro:wght@400;600;700&family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
   <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
   <script defer src="{% static 'js/language.js' %}"></script>
   <script defer src="{% static 'js/projects.js' %}"></script>
   <script defer src="{% static 'js/main.js' %}"></script>
+  <script defer src="{% static 'js/intro.js' %}"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-en="Skip to content" data-ar="تجاوز إلى المحتوى">Skip to content</a>

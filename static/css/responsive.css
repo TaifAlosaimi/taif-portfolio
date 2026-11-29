@@ -2,9 +2,9 @@
   .about-section { grid-template-columns: 1fr 1fr; }
   .about-copy { padding: 34px 28px 25px; }
   .about-art { min-height: 570px; }
-  .contact-links { grid-template-columns: 1fr; }
-  .contact-card { max-width: 520px; }
-  .contact-lead { white-space: normal; }
+  .contact-content { display: block; }
+  .contact-links { max-width: 560px; margin-top: 36px; }
+  .contact-lead { max-width: 46ch; }
 }
 @media (max-width: 680px) {
   :root { --page-gutter: 12px; }
@@ -19,20 +19,17 @@
   .hero-kicker { font-size: 13px; }
   .hero-subtitle { font-size: 9px; }
   .hero-index { display: none; }
-  .about-section { grid-template-columns: 1fr; }
-  .about-copy { min-height: 560px; padding: 32px 25px 24px; }
-  .about-art { min-height: 380px; }
-  .about-art img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .about-section { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .about-copy { min-width: 0; padding: 32px clamp(18px, 6vw, 25px) 36px; }
+  .about-body { max-width: 100%; overflow-wrap: break-word; }
+  .about-actions .pill-button { flex: 1 1 150px; max-width: 100%; }
+  .about-art { min-height: 0; display: block; }
+  .about-art img { position: relative; width: 100%; height: auto; object-fit: contain; }
   .section-heading { font-size: 54px; }
   .about-body { font-size: 14px; }
-  .tracks-section, .projects-section, .contact-section { padding-left: 22px; padding-right: 22px; }
-  .tracks-intro, .projects-heading { display: block; padding-top: 55px; }
-  .tracks-description, .projects-heading > p { margin-top: 22px; }
-  .tracks-title { gap: 12px; }
-  .tracks-number { font-size: 92px; }
-  .track-item { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; padding: 18px 0; }
-  .track-item h3 { font-size: 23px; }
-  .track-item p { font-size: 12px; }
+  .numbers-section, .projects-section, .contact-section { padding-left: 22px; padding-right: 22px; }
+  .projects-heading { display: block; padding-top: 55px; }
+  .projects-heading > p { margin-top: 22px; }
   .projects-heading h2 { font-size: 66px; }
   .projects-heading .projects-script { font-size: 78px; }
   .project-timeline { padding-left: 45px; }
@@ -48,6 +45,11 @@
   .contact-content h2 { font-size: 92px; }
   .contact-content h2 em { font-size: 105px; }
   .contact-lead { max-width: 100%; font-size: 16px; white-space: normal; }
+  .contact-links { margin-top: 28px; gap: 10px; }
+  .contact-card { min-height: 78px; gap: 14px; padding-block: 14px; padding-inline: 14px 16px; border-radius: 16px; }
+  .contact-icon { flex-basis: 44px; width: 44px; height: 44px; }
+  .contact-arrow { flex-basis: 34px; width: 34px; height: 34px; }
+  .contact-card-copy strong { font-size: 17px; }
   .contact-footer { flex-wrap: wrap; }
   .contact-footer i { min-width: 35px; }
   .is-arabic .project-timeline { padding-left: 0; padding-right: 45px; }
@@ -126,18 +128,6 @@
     font-size: clamp(40px, 5.2vw, 54px);
   }
 
-  .is-arabic .tracks-title {
-    font-size: clamp(29px, 4.8vw, 42px);
-  }
-
-  .is-arabic .tracks-number {
-    font-size: clamp(62px, 8vw, 82px);
-  }
-
-  .is-arabic .track-item h3 {
-    font-size: clamp(19px, 2.7vw, 24px);
-  }
-
   .is-arabic .projects-heading h2 {
     font-size: clamp(44px, 6.2vw, 58px);
   }
@@ -149,35 +139,11 @@
   .is-arabic .contact-content h2 {
     font-size: clamp(52px, 8.5vw, 76px);
   }
-
-  .is-arabic .contact-content h2 em {
-    font-size: clamp(58px, 9vw, 82px);
-  }
 }
 
 @media (max-width: 680px) {
   .is-arabic .section-heading {
     font-size: clamp(36px, 8vw, 46px);
-  }
-
-  .is-arabic .tracks-title {
-    font-size: clamp(27px, 6.5vw, 34px);
-  }
-
-  .is-arabic .tracks-number {
-    font-size: clamp(54px, 13vw, 68px);
-  }
-
-  .is-arabic .tracks-description {
-    font-size: 13px;
-  }
-
-  .is-arabic .track-item h3 {
-    font-size: clamp(18px, 4.8vw, 21px);
-  }
-
-  .is-arabic .track-item p {
-    font-size: 11px;
   }
 
   .is-arabic .projects-heading h2 {
@@ -194,20 +160,13 @@
     font-size: clamp(44px, 11vw, 58px);
     line-height: 1;
   }
-
-  .is-arabic .contact-content h2 em {
-    font-size: clamp(50px, 12vw, 64px);
-    line-height: 1.08;
-  }
 }
 
 @media (max-width: 390px) {
   .is-arabic .section-heading { font-size: 36px; }
-  .is-arabic .tracks-number { font-size: 54px; }
   .is-arabic .projects-heading h2 { font-size: 38px; }
   .is-arabic .projects-heading .projects-script { font-size: 43px; }
   .is-arabic .contact-content h2 { font-size: 44px; }
-  .is-arabic .contact-content h2 em { font-size: 50px; }
 }
 
 
@@ -215,18 +174,6 @@
 @media (max-width: 900px) {
   .is-arabic .section-heading {
     font-size: clamp(36px, 5vw, 44px);
-  }
-
-  .is-arabic .tracks-title {
-    font-size: clamp(30px, 4.4vw, 38px);
-  }
-
-  .is-arabic .tracks-number {
-    font-size: clamp(58px, 7.8vw, 72px);
-  }
-
-  .is-arabic .track-item h3 {
-    font-size: clamp(19px, 2.5vw, 22px);
   }
 
   .is-arabic .projects-heading > div {
@@ -247,27 +194,6 @@
   .is-arabic .section-heading {
     font-size: clamp(32px, 7.2vw, 38px);
     line-height: 1.2;
-  }
-
-  .is-arabic .tracks-title {
-    gap: 10px;
-    font-size: clamp(27px, 6vw, 32px);
-  }
-
-  .is-arabic .tracks-number {
-    font-size: clamp(52px, 11vw, 62px);
-  }
-
-  .is-arabic .tracks-description {
-    font-size: 12px;
-  }
-
-  .is-arabic .track-item h3 {
-    font-size: clamp(17px, 4.5vw, 20px);
-  }
-
-  .is-arabic .track-item p {
-    font-size: 11px;
   }
 
   .is-arabic .projects-heading {
@@ -312,10 +238,6 @@
     line-height: 1.8;
   }
 
-  .is-arabic .track-item:hover {
-    padding-inline: 0;
-    background: transparent;
-  }
 }
 
 @media (max-width: 390px) {
@@ -330,7 +252,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .is-arabic .track-item,
   .is-arabic .contact-card {
     transition: none;
   }
@@ -397,7 +318,8 @@
   }
 
   .about-section.is-inview .about-art img {
-    animation: mobile-monogram-reveal 1.25s cubic-bezier(.2,.7,.2,1) .12s both;
+    animation: mobile-monogram-reveal 1.25s cubic-bezier(.2,.7,.2,1) .12s both,
+               mobile-monogram-breathe 7s ease-in-out 1.6s infinite;
   }
 
   .about-art::after {
@@ -418,8 +340,22 @@
   }
 
   .about-section.is-inview .about-art::after {
-    animation: mobile-monogram-light 1.7s cubic-bezier(.2,.65,.25,1) .45s both;
+    animation: mobile-monogram-light 1.7s cubic-bezier(.2,.65,.25,1) .45s both,
+               mobile-monogram-sheen 8s cubic-bezier(.45,.05,.35,1) 3s infinite;
   }
+}
+
+/* Ambient life after the reveal: light gently breathing on the embossed letters,
+   and a soft sheen crossing the paper every 8s. No scaling or movement, so nothing is cropped. */
+@keyframes mobile-monogram-breathe {
+  0%, 100% { filter: brightness(1) contrast(1); }
+  50% { filter: brightness(1.05) contrast(1.05); }
+}
+@keyframes mobile-monogram-sheen {
+  0%, 68% { opacity: 0; transform: translateX(115%); }
+  74% { opacity: .75; }
+  94% { opacity: .5; }
+  100% { opacity: 0; transform: translateX(-115%); }
 }
 
 @keyframes mobile-monogram-reveal {
@@ -543,4 +479,140 @@
     transform: none;
     filter: none;
   }
+}
+
+
+/* Targeted fixes: portrait phones and the two full-page project previews. */
+@media (max-width: 680px) and (orientation: portrait) {
+  .is-arabic .projects-heading > div {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    column-gap: .16em;
+    row-gap: 8px;
+  }
+
+  .is-arabic .projects-heading h2,
+  .is-arabic .projects-heading .projects-script {
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 1 auto;
+    white-space: normal;
+    overflow-wrap: normal;
+    font-size: clamp(24px, 6.5vw, 32px);
+    line-height: 1.25;
+  }
+
+  .is-arabic .project-title {
+    max-width: calc(100% - 52px);
+    margin-right: 52px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 681px) {
+  .project-image-frame img[src$="dst-main-visual.jpg"],
+  .project-image-frame img[src$="6003817165858999625_YKXgRIi.jpg"] {
+    object-fit: contain;
+    background-color: #e5ded5;
+  }
+
+  .project-image-frame img[src$="dst-main-visual.jpg"]:hover,
+  .project-image-frame img[src$="6003817165858999625_YKXgRIi.jpg"]:hover {
+    transform: none;
+  }
+}
+
+
+/* Numbers section — tablet and mobile (replaces the retired Tracks rules) */
+@media (max-width: 900px) {
+  .number-row { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+  .number-copy { max-width: 560px; }
+  .number-stat { font-size: clamp(58px, 12vw, 98px); }
+  .is-arabic .numbers-title { font-size: clamp(36px, 5vw, 48px); }
+}
+@media (max-width: 680px) {
+  .numbers-heading { padding-top: 55px; }
+  .numbers-title { font-size: clamp(40px, 13vw, 58px); }
+  .numbers-title em { font-size: clamp(48px, 15.5vw, 70px); }
+  .number-row { padding: 30px 0; }
+  .number-stat { font-size: clamp(50px, 16vw, 72px); }
+  .number-title { font-size: 23px; }
+  .number-desc { font-size: 14px; }
+  .motif-dots { --dot: 11px; }
+  .is-arabic .numbers-title { font-size: clamp(34px, 9vw, 42px); }
+  .is-arabic .numbers-title em { font-size: inherit; }
+  .is-arabic .number-title { font-size: 20px; }
+  .is-arabic .number-desc { font-size: 14px; }
+}
+@media (max-width: 390px) {
+  .number-stat { font-size: clamp(46px, 15vw, 56px); }
+}
+
+
+/* Projects timeline — tablet and mobile */
+@media (max-width: 900px) {
+  .project-details { grid-template-columns: 1fr; }
+  .project-media-asir { grid-template-columns: minmax(0, 1fr) minmax(0, 200px); }
+  .media-logo-panel img { width: min(100%, 260px); }
+  .project-media-single { max-width: 640px; }
+}
+@media (max-width: 680px) {
+  .timeline-nav { top: 68px; gap: 8px; margin-bottom: 40px; padding: 10px 0; }
+  .timeline-nav-item { min-height: 36px; padding: 9px 14px; gap: 8px; }
+  .timeline-nav-name { font-size: 13px; }
+  .timeline-progress { left: 13px; }
+  .is-arabic .timeline-progress { left: auto; right: 13px; }
+  .timeline-entry { padding-inline-start: 0; margin-bottom: 80px; }
+  .timeline-entry .timeline-marker { top: 2px; }
+  .timeline-entry .timeline-date { top: 34px; font-size: 8px; }
+  .timeline-entry .project-meta { flex-wrap: wrap; row-gap: 8px; }
+  .timeline-entry .project-title { font-size: clamp(28px, 8.4vw, 36px); line-height: 1.08; }
+  .is-arabic .timeline-entry .project-title { max-width: none; margin-right: 0; font-size: clamp(23px, 6.6vw, 30px); line-height: 1.45; }
+  .project-facts { flex-direction: column; gap: 14px; }
+  .project-facts dd { font-size: 16px; }
+  .project-points li { font-size: 14px; }
+  .project-highlight { padding: 16px 18px; }
+  .project-highlight p { font-size: 16px; }
+  .project-live-button { width: 100%; max-width: 340px; }
+
+  /* Stack image pairs at sizes that sit comfortably beside the text; every image stays whole. */
+  .project-media { margin-top: 26px; }
+  .project-media-pair, .project-media-asir { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .project-media-pair .media-frame { flex: none; width: 100%; max-width: 420px; }
+  .project-media-pair .media-frame.is-portrait, .project-media-asir .media-phone { width: min(100%, 190px); }
+  .project-media-asir .media-logo-panel { width: 100%; padding: 12px; }
+  .media-logo-panel img { width: min(100%, 170px); }
+  .media-frame:hover { --lift: 0px; box-shadow: none; }
+}
+
+
+/* Experience — tablet and mobile */
+@media (max-width: 900px) {
+  /* plate, then summary, then details — logos stay side by side */
+  .experience-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "logos" "summary" "points"; row-gap: 36px; }
+  .experience-logo.is-misk img { width: clamp(130px, 22vw, 200px); }
+  .experience-logo.is-tuwaiq img { width: clamp(180px, 31vw, 280px); }
+}
+@media (max-width: 680px) {
+  .experience-section { padding-left: 22px; padding-right: 22px; }
+  .experience-heading { padding-top: 55px; }
+  .experience-title { font-size: clamp(48px, 14vw, 66px); }
+  .is-arabic .experience-title { font-size: clamp(32px, 8vw, 42px); }
+  .experience-org { font-size: clamp(23px, 6.4vw, 28px); }
+  .experience-card { row-gap: 30px; }
+  .experience-track { gap: 12px; font-size: 16px; }
+  .is-arabic .experience-track { font-size: 15px; }
+  .is-arabic .experience-org { font-size: clamp(20px, 5.6vw, 24px); }
+  .experience-points li { padding-block: 14px; padding-inline: 30px 4px; font-size: 14.5px; }
+  .experience-points li::before { inset-inline-start: 6px; top: calc(14px + .8em); }
+  .is-arabic .experience-points li::before { top: calc(14px + .95em); }
+}
+@media (max-width: 560px) {
+  /* phones: still side by side; sizes scale with the screen and may shrink further (flex) */
+  .experience-logos { gap: 16px; padding: 24px 16px; border-radius: 20px; }
+  .experience-logos-divider { min-height: 44px; }
+  .experience-logo.is-misk img { width: clamp(96px, 30vw, 160px); }
+  .experience-logo.is-tuwaiq img { width: clamp(130px, 41vw, 220px); }
+  .experience-rail { min-width: 56px; }
 }
