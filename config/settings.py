@@ -28,8 +28,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY_FILE = BASE_DIR / "secret_key.txt"
 
 SECRET_KEY = os.environ.get("SECRET_KEY")
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-DEBUG = True
+DEBUG = False
 
 if not SECRET_KEY:
     SECRET_KEY = SECRET_KEY_FILE.read_text().strip()
