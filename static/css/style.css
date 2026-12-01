@@ -793,8 +793,8 @@ html.has-intro .hero-content { animation-delay: 3.3s; }
 /* Navy veil: fades by default; opens as a circle of light where @property is supported (intro.js adds .intro-iris). */
 .intro-veil { position: absolute; inset: 0; background: var(--intro-navy); animation: intro-veil-fade .9s ease 3.15s forwards; }
 html.intro-iris .intro-veil {
-  -webkit-mask-image: radial-gradient(circle at 50% calc(50% - var(--intro-lift)), transparent calc(var(--intro-hole) - 10vmax), #000 var(--intro-hole));
-  mask-image: radial-gradient(circle at 50% calc(50% - var(--intro-lift)), transparent calc(var(--intro-hole) - 10vmax), #000 var(--intro-hole));
+  -webkit-mask-image: radial-gradient(circle at 50% calc(50% - var(--intro-lift)), transparent max(0px, calc(var(--intro-hole) - 10vmax)), #000 var(--intro-hole));
+  mask-image: radial-gradient(circle at 50% calc(50% - var(--intro-lift)), transparent max(0px, calc(var(--intro-hole) - 10vmax)), #000 var(--intro-hole));
   animation: intro-iris .9s cubic-bezier(.55,.05,.25,1) 3.1s both;
 }
 
