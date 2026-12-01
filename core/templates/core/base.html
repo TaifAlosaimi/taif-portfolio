@@ -12,7 +12,27 @@
        Plays on every full page load (including refresh); skipped only for reduced motion. */
     (function () {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      document.documentElement.classList.add("has-intro");
+      var root = document.documentElement;
+      root.classList.add("has-intro");
+      /* Start the intro's clock only once the page can actually be shown: fonts ready (or 2.5s at most),
+         then two drawn frames. Mobile browsers (iOS Safari) can hold the first paint while web fonts
+         load; without this the intro would play out before it is ever on screen. */
+      var started = false;
+      function play() {
+        if (started) return;
+        started = true;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            root.classList.add("intro-play");
+            document.dispatchEvent(new Event("intro:play"));
+          });
+        });
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(play, play);
+        else play();
+      });
+      setTimeout(play, 2500);
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">

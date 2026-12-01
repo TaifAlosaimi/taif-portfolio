@@ -31,6 +31,7 @@
 
   function skip() {
     if (finished || intro.classList.contains("is-skipping")) return;
+    root.classList.add("intro-play"); // release the start gate (base.html) so the fade-out can run
     intro.classList.add("is-skipping");
     // Bring the hero's entrance forward so it arrives as the intro fades.
     document.querySelector(".hero-content")?.getAnimations?.().forEach((animation) => {
@@ -51,9 +52,14 @@
   });
   // Also finish on a timer derived from the CSS animation itself, so the page is never left
   // scroll-locked behind an invisible intro — even if this script ran after the intro ended (slow network).
-  const ending = intro.getAnimations?.().find((animation) => animation.animationName === "intro-done");
-  const remaining = ending
-    ? ending.effect.getComputedTiming().endTime - (ending.currentTime ?? 0)
-    : 4200; // matches the intro's total length in style.css
-  window.setTimeout(finish, Math.max(0, remaining) + 50);
+  // The intro starts only when base.html adds .intro-play, so this timer is measured from that moment.
+  function armFallback() {
+    const ending = intro.getAnimations?.().find((animation) => animation.animationName === "intro-done");
+    const remaining = ending
+      ? ending.effect.getComputedTiming().endTime - (ending.currentTime ?? 0)
+      : 4200; // matches the intro's total length in style.css
+    window.setTimeout(finish, Math.max(0, remaining) + 50);
+  }
+  if (root.classList.contains("intro-play")) armFallback();
+  else document.addEventListener("intro:play", armFallback, { once: true });
 })();

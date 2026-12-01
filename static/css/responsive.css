@@ -16,7 +16,7 @@
   .language-toggle { padding: 8px 9px; gap: 6px; font-size: 9px; }
   .hero { min-height: 570px; height: 88svh; }
   .hero-name-script { font-size: clamp(42px, 9.5vw, 72px); }
-  .hero-kicker { font-size: 13px; }
+  .hero-kicker, .scroll-cue span { font-size: 13px; }
   .hero-subtitle { font-size: 9px; }
   .hero-index { display: none; }
   .about-section { grid-template-columns: minmax(0, 1fr); min-height: 0; }
@@ -297,7 +297,8 @@
     font-size: clamp(46px, 11.2vw, 56px);
   }
 
-  .hero-kicker {
+  .hero-kicker,
+  .scroll-cue span {
     font-size: 15px;
   }
 
@@ -444,7 +445,8 @@
     font-size: clamp(40px, 11vw, 45px);
   }
 
-  .hero-kicker {
+  .hero-kicker,
+  .scroll-cue span {
     font-size: 14px;
   }
 
@@ -590,23 +592,25 @@
 /* Experience — tablet and mobile */
 @media (max-width: 900px) {
   /* plate, then summary, then details — logos stay side by side */
-  .experience-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "logos" "summary" "points"; row-gap: 36px; }
-  .experience-logo.is-misk img { width: clamp(130px, 22vw, 200px); }
-  .experience-logo.is-tuwaiq img { width: clamp(180px, 31vw, 280px); }
+  .experience-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "logos" "summary" "points"; row-gap: clamp(40px, 5vw, 48px); }
+  .experience-logo.is-misk img { width: clamp(130px, 22vw, 210px); }
+  .experience-logo.is-tuwaiq img { width: clamp(180px, 31vw, 300px); }
 }
 @media (max-width: 680px) {
   .experience-section { padding-left: 22px; padding-right: 22px; }
-  .experience-heading { padding-top: 55px; }
+  .experience-heading { padding-top: 56px; padding-bottom: clamp(24px, 3.5vw, 36px); }
   .experience-title { font-size: clamp(48px, 14vw, 66px); }
   .is-arabic .experience-title { font-size: clamp(32px, 8vw, 42px); }
-  .experience-org { font-size: clamp(23px, 6.4vw, 28px); }
-  .experience-card { row-gap: 30px; }
+  .experience-role { margin-bottom: 16px; }
+  .experience-org { font-size: clamp(23px, 6.4vw, 28px); margin-bottom: 18px; }
+  .experience-card { row-gap: clamp(32px, 4vw, 40px); padding: clamp(32px, 5vw, 44px) clamp(20px, 4vw, 32px); }
   .experience-track { gap: 12px; font-size: 16px; }
   .is-arabic .experience-track { font-size: 15px; }
-  .is-arabic .experience-org { font-size: clamp(20px, 5.6vw, 24px); }
-  .experience-points li { padding-block: 14px; padding-inline: 30px 4px; font-size: 14.5px; }
-  .experience-points li::before { inset-inline-start: 6px; top: calc(14px + .8em); }
-  .is-arabic .experience-points li::before { top: calc(14px + .95em); }
+  .is-arabic .experience-org { font-size: clamp(20px, 5.6vw, 24px); margin-bottom: 20px; }
+  .experience-points li { padding-block: clamp(16px, 2vw, 20px); padding-inline: 32px 8px; font-size: 14.5px; }
+  .experience-points li::before { inset-inline-start: 8px; }
+  .is-arabic .experience-points li { padding-inline: 8px 32px; }
+  .is-arabic .experience-points li::before { inset-inline-start: auto; inset-inline-end: 8px; }
 }
 @media (max-width: 560px) {
   /* phones: still side by side; sizes scale with the screen and may shrink further (flex) */
@@ -615,4 +619,9 @@
   .experience-logo.is-misk img { width: clamp(96px, 30vw, 160px); }
   .experience-logo.is-tuwaiq img { width: clamp(130px, 41vw, 220px); }
   .experience-rail { min-width: 56px; }
+  .experience-card { padding: clamp(28px, 4vw, 36px) clamp(16px, 3vw, 24px); }
+  .experience-points li { padding-block: clamp(14px, 1.8vw, 18px); padding-inline: 28px 6px; font-size: 14px; }
+  .experience-points li::before { inset-inline-start: 6px; width: 6px; }
+  .is-arabic .experience-points li { padding-inline: 6px 28px; }
+  .is-arabic .experience-points li::before { inset-inline-end: 6px; }
 }
