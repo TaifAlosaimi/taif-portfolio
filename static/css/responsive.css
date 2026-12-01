@@ -609,8 +609,6 @@
   .is-arabic .experience-org { font-size: clamp(20px, 5.6vw, 24px); margin-bottom: 20px; }
   .experience-points li { padding-block: clamp(16px, 2vw, 20px); padding-inline: 32px 8px; font-size: 14.5px; }
   .experience-points li::before { inset-inline-start: 8px; }
-  .is-arabic .experience-points li { padding-inline: 8px 32px; }
-  .is-arabic .experience-points li::before { inset-inline-start: auto; inset-inline-end: 8px; }
 }
 @media (max-width: 560px) {
   /* phones: still side by side; sizes scale with the screen and may shrink further (flex) */
@@ -622,6 +620,4 @@
   .experience-card { padding: clamp(28px, 4vw, 36px) clamp(16px, 3vw, 24px); }
   .experience-points li { padding-block: clamp(14px, 1.8vw, 18px); padding-inline: 28px 6px; font-size: 14px; }
   .experience-points li::before { inset-inline-start: 6px; width: 6px; }
-  .is-arabic .experience-points li { padding-inline: 6px 28px; }
-  .is-arabic .experience-points li::before { inset-inline-end: 6px; }
 }

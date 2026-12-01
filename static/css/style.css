@@ -1176,9 +1176,6 @@ html.has-section-motion .contact-section.is-inview .contact-card:nth-child(3) { 
 .experience-points li:hover { background: rgba(244,239,232,.12); color: var(--ink); padding-inline-start: 44px; }
 .experience-points li:hover::before { width: 10px; opacity: 1; }
 .is-arabic .experience-points li { font-family: var(--arabic); font-size: clamp(14.5px, 1.1vw, 16px); line-height: 1.75; }
-.is-arabic .experience-points li { padding-inline: 16px 40px; }
-.is-arabic .experience-points li:hover { padding-inline-start: 16px; padding-inline-end: 44px; }
-.is-arabic .experience-points li::before { inset-inline-start: auto; inset-inline-end: 12px; }
 
 /* Entrance — same backwards-fill approach as the rest of the site (content stays visible if it never runs). */
 /* Logos: soft fade + gentle lift + blur settling to sharp; the divider grows from the centre. */
